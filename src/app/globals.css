@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #080d18;
+  --color-surface: #101827;
+  --color-card: #131d2d;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.2);
+  --color-line-hover: rgb(255 255 255 / 0.45);
+  --color-overlay-soft: rgb(255 255 255 / 0.05);
+  --color-grid-line: rgb(255 255 255 / 0.045);
+
+  /* Warna aksen brand. Ganti empat nilai ini dengan warna dari logo resmi. */
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
+  --color-accent-soft: #7ea6f8;
+  --color-on-accent: #ffffff;
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --navbar-h: 3.5rem;
+  }
+
+  html {
+    background: var(--color-canvas);
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+
+  html.light {
+    color-scheme: light;
+    --color-canvas: #f8fafc;
+    --color-surface: #f1f5f9;
+    --color-card: #e2e8f0;
+    --color-ink: #0f172a;
+    --color-muted: #64748b;
+    --color-line: rgb(0 0 0 / 0.08);
+    --color-line-strong: rgb(0 0 0 / 0.15);
+    --color-line-hover: rgb(0 0 0 / 0.3);
+    --color-overlay-soft: rgb(0 0 0 / 0.04);
+    --color-grid-line: rgb(0 0 0 / 0.06);
+    --color-accent-soft: #2563eb;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Judul: huruf melebar dari sumbu width Mona Sans. */
+@utility display {
+  font-stretch: 116%;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+@utility display-section {
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+}
+
+@utility lead {
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Kisi tipis seperti kertas gambar teknik, dipakai di hero dan CTA. */
+@utility drafting-grid {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
