@@ -40,7 +40,7 @@ function HeroImage({ variant, alt }: HeroImageProps) {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-20 pb-10 md:pt-24 md:pb-14">
+    <section id="home" className="relative overflow-hidden pt-22 pb-12 md:pt-28 md:pb-16">
       <div
         aria-hidden
         className="absolute inset-x-0 top-[14rem] h-[36rem] bg-[radial-gradient(50%_50%_at_62%_50%,color-mix(in_oklab,var(--color-accent)_34%,transparent),transparent)]"
@@ -51,16 +51,16 @@ export default function Hero() {
       />
 
       <div className="shell relative">
-        <h1 className="display text-[clamp(1.875rem,3.8vw,3rem)]">{SITE.tagline}</h1>
+        <h1 className="display text-[clamp(2rem,4.2vw,3.5rem)]">{SITE.tagline}</h1>
 
-        <div className="mt-5 flex flex-col gap-6 md:mt-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-5 flex flex-col gap-6 md:mt-7 lg:flex-row lg:items-end lg:justify-between">
           <p className="lead max-w-[36rem]">
             Dari website yang menarik sampai sistem digital yang andal, kami membantu usaha Anda tampil
             profesional dan bekerja lebih efisien.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/kontak">Mulai Project</ButtonLink>
-            <ButtonLink href="/portofolio" variant="secondary">
+            <ButtonLink href="/#contact">Mulai Project</ButtonLink>
+            <ButtonLink href="/#portfolio" variant="secondary">
               Lihat Contoh Karya
             </ButtonLink>
           </div>

@@ -17,7 +17,7 @@ const values = [
 
 export default function ValueSection() {
   return (
-    <section aria-labelledby="value-heading" className="border-t border-line py-12 md:py-16">
+    <section aria-labelledby="value-heading" className="border-t border-line py-16 md:py-24">
       <div className="shell">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 id="value-heading" className="display display-section lg:col-span-7">
@@ -29,7 +29,7 @@ export default function ValueSection() {
           </p>
         </Reveal>
 
-        <Reveal className="mt-8 md:mt-12">
+        <Reveal className="mt-10 md:mt-16">
           <ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {values.map((value) => (
               <li key={value.title} className="py-7 first:pt-0 md:px-8 md:py-2 md:first:pt-2 md:first:pl-0 lg:px-10">

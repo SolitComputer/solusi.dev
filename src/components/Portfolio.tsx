@@ -42,10 +42,10 @@ export default function Portfolio() {
   const hasConcepts = projects.some((project) => project.isConcept);
 
   return (
-    <section id="portfolio" aria-labelledby="portfolio-heading" className="py-12 md:py-16">
+    <section id="portfolio" aria-labelledby="portfolio-heading" className="py-16 md:py-24">
       <div className="shell">
         <Reveal>
-          <h2 id="portfolio-heading" className="display text-[clamp(2rem,5vw,4rem)]">
+          <h2 id="portfolio-heading" className="display text-[clamp(2.25rem,6vw,5rem)]">
             Contoh Karya.
           </h2>
           <p className="lead mt-5 max-w-[38rem]">
@@ -54,7 +54,7 @@ export default function Portfolio() {
           </p>
         </Reveal>
 
-        <ul className="mt-10 grid gap-x-6 gap-y-10 md:mt-14 lg:grid-cols-12 lg:gap-y-14">
+        <ul className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 lg:grid-cols-12 lg:gap-y-16">
           {projects.map((project) => (
             <li key={project.slug} className={project.size === "wide" ? "lg:col-span-7" : "lg:col-span-5"}>
               <Reveal>

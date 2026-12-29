@@ -46,15 +46,13 @@ export const SOCIAL_LINKS = [
   { label: "TikTok", href: "https://www.tiktok.com/" },
 ] as const;
 
-export const PAGES = [
-  { label: "Beranda", href: "/" },
-  { label: "Layanan", href: "/layanan" },
-  { label: "Portofolio", href: "/portofolio" },
-  { label: "Tentang", href: "/tentang" },
-  { label: "Kontak", href: "/kontak" },
+export const NAV_LINKS = [
+  { label: "Beranda", href: "/#home" },
+  { label: "Layanan", href: "/#services" },
+  { label: "Portofolio", href: "/#portfolio" },
+  { label: "Tentang", href: "/#about" },
+  { label: "Kontak", href: "/#contact" },
 ] as const;
-
-export type PagePath = (typeof PAGES)[number]["href"];
 
 const INQUIRY_MESSAGE = "Halo SOLIT COMPUTER, saya ingin konsultasi tentang pembuatan website/sistem.";
 

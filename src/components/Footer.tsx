@@ -2,11 +2,12 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { services } from "@/data/services";
-import { CONTACT, EMAIL_URL, PAGES, SITE, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT, EMAIL_URL, NAV_LINKS, SITE, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/constants";
 import Logo from "./Logo";
 
 const linkClass = "inline-block py-1.5 text-muted transition-colors duration-200 hover:text-ink";
 
+/** Di-cache per hari supaya halaman tetap statis dan tahunnya ikut berganti. */
 async function getCurrentYear() {
   "use cache";
   cacheLife("days");
@@ -39,7 +40,7 @@ export default async function Footer() {
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:col-span-8">
             <FooterColumn title="Jelajahi">
-              {PAGES.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>
                     {link.label}
@@ -51,7 +52,7 @@ export default async function Footer() {
             <FooterColumn title="Layanan">
               {services.map((service) => (
                 <li key={service.id}>
-                  <Link href="/layanan" className={linkClass}>
+                  <Link href="/#services" className={linkClass}>
                     {service.title}
                   </Link>
                 </li>

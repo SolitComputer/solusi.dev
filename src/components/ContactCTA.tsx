@@ -8,14 +8,14 @@ export default function ContactCTA() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-accent py-14 text-on-accent md:py-20"
+      className="relative overflow-hidden bg-accent py-16 text-on-accent md:py-28"
     >
       <div
         aria-hidden
         className="drafting-grid absolute inset-0 text-on-accent/15 [mask-image:linear-gradient(105deg,transparent_35%,black)]"
       />
       <Reveal className="shell relative">
-        <h2 id="contact-heading" className="display max-w-[15ch] text-[clamp(2rem,5vw,4rem)]">
+        <h2 id="contact-heading" className="display max-w-[15ch] text-[clamp(2.25rem,6vw,5rem)]">
           Punya Ide? Yuk, Wujudkan Bersama.
         </h2>
         <p className="mt-8 max-w-[40rem] text-lg leading-relaxed text-pretty md:text-xl md:leading-relaxed">

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
 import { SITE } from "@/lib/constants";
@@ -42,7 +43,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t===
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${monaSans.variable} antialiased`}>
+    <html lang="id" data-scroll-behavior="smooth" className={`${monaSans.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -58,7 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>
           <Navbar />
-          {children}
+          <main id="main">{children}</main>
+          <Footer />
         </MotionProvider>
       </body>
     </html>

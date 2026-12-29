@@ -23,14 +23,10 @@
 }
 
 @layer base {
-  :root {
-    --navbar-h: 3.5rem;
-  }
-
   html {
     background: var(--color-canvas);
     color-scheme: dark;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
   }
 
   html.light {
@@ -92,12 +88,12 @@
 }
 
 @utility display-section {
-  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-size: clamp(1.875rem, 3.8vw, 3.25rem);
 }
 
 @utility lead {
   color: var(--color-muted);
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
   line-height: 1.6;
   text-wrap: pretty;
 }

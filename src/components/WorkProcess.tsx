@@ -35,7 +35,7 @@ export default function WorkProcess() {
   const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section aria-labelledby="process-heading" className="bg-surface py-12 md:py-16">
+    <section aria-labelledby="process-heading" className="bg-surface py-16 md:py-24">
       <div className="shell">
         <Reveal>
           <h2 id="process-heading" className="display display-section">
@@ -43,7 +43,7 @@ export default function WorkProcess() {
           </h2>
         </Reveal>
 
-        <div ref={timelineRef} className="relative mt-10 lg:mt-14">
+        <div ref={timelineRef} className="relative mt-12 lg:mt-16">
           {/* Garis vertikal untuk mobile dan tablet, horizontal untuk desktop. */}
           <div aria-hidden className="absolute top-2 bottom-0 left-[7px] w-0.5 bg-line lg:hidden">
             <m.div style={{ scaleY: progress }} className="h-full origin-top bg-accent-soft" />
