@@ -19,11 +19,11 @@ export const LOGO: LogoConfig = {
 };
 
 export const SITE = {
-  name: "SOLIT COMPUTER",
-  title: "SOLIT COMPUTER | Jasa Pembuatan Website & Sistem Digital",
+  name: "solusi.dev",
+  title: "solusi.dev | Jasa Pembuatan Website & Sistem Digital",
   tagline: "Wujudkan Ide Anda Jadi Website dan Sistem Digital yang Profesional.",
   description:
-    "SOLIT COMPUTER membantu pelaku usaha, sekolah, dan organisasi membuat website, sistem informasi, dan aplikasi web yang sesuai kebutuhan.",
+    "solusi.dev membantu pelaku usaha, sekolah, dan organisasi membuat website, sistem informasi, dan aplikasi web yang sesuai kebutuhan.",
   // Isi NEXT_PUBLIC_SITE_URL di .env.local atau di server dengan domain asli.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
@@ -41,7 +41,7 @@ export const CONTACT = {
 
 // PLACEHOLDER: ganti dengan URL akun resmi.
 export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://www.instagram.com/" },
+  { label: "Instagram", href: "https://www.instagram.com/solusi.dev" },
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "TikTok", href: "https://www.tiktok.com/" },
 ] as const;
@@ -54,7 +54,7 @@ export const NAV_LINKS = [
   { label: "Kontak", href: "/#contact" },
 ] as const;
 
-const INQUIRY_MESSAGE = "Halo SOLIT COMPUTER, saya ingin konsultasi tentang pembuatan website/sistem.";
+const INQUIRY_MESSAGE = "Halo solusi.dev, saya ingin konsultasi tentang pembuatan website/sistem.";
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(INQUIRY_MESSAGE)}`;
 

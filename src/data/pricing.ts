@@ -47,6 +47,6 @@ export const plans: PricingPlan[] = [
 ];
 
 export function getWhatsAppUrl(planName: string): string {
-  const message = `Halo SOLIT COMPUTER, saya ingin tanya tentang paket ${planName}.`;
+  const message = `Halo solusi.dev, saya ingin tanya tentang paket ${planName}.`;
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

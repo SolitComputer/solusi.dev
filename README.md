@@ -1,4 +1,4 @@
-# SOLIT COMPUTER landing page
+# solusi.dev landing page
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide React.
 
@@ -39,7 +39,7 @@ Butuh Node.js 20.9 atau lebih baru.
 2. Ubah datanya di `src/data/projects.ts`, termasuk `width` dan `height` gambar.
 3. Set `isConcept: false`. Label konsep hilang dan halaman detailnya mulai diindeks Google.
 
-Ukuran gambar yang pas: 2000 x 1400 untuk `size: "wide"` dan 1500 x 1488 untuk `size: "narrow"`.
+Ukuran gambar yang pas: 2000 x 1125 (rasio 16:9).
 
 ## Struktur
 
