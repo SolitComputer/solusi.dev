@@ -123,6 +123,7 @@
 .home-panels.slide {
   display: flex;
   height: calc(100dvh - 4rem);
+  margin-top: 4rem;
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
