@@ -43,7 +43,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const activePanel = useActivePanel();
 
-  // Set body overflow on mount, restore on unmount
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => {
@@ -51,7 +50,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     };
   }, []);
 
-  // Track active panel from scroll position
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -71,7 +69,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     return () => container.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Intercept all hash link clicks in slide mode
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='/#']");
@@ -90,7 +87,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  // Handle browser back/forward and initial hash
   useEffect(() => {
     const scrollToHash = () => {
       const hash = window.location.hash.replace("#", "");
@@ -106,7 +102,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
 
     window.addEventListener("popstate", scrollToHash);
 
-    // Navigate to initial hash on mount
     if (window.location.hash) {
       requestAnimationFrame(scrollToHash);
     }
@@ -114,7 +109,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     return () => window.removeEventListener("popstate", scrollToHash);
   }, []);
 
-  // Keyboard navigation
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
@@ -137,7 +131,6 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Re-snap on resize
   useEffect(() => {
     const onResize = () => {
       const container = containerRef.current;
@@ -186,7 +179,7 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
 
       <div
         aria-live="polite"
-        className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 rounded-full border border-line bg-canvas/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur-sm"
+        className="pointer-events-none fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-line bg-canvas/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur-sm"
       >
         {activePanel + 1} dari {PANEL_COUNT}
       </div>
@@ -196,7 +189,7 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
           type="button"
           onClick={goToPrev}
           aria-label="Layar sebelumnya"
-          className="fixed left-4 top-1/2 z-40 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink"
+          className="fixed left-2 top-1/2 z-40 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink"
         >
           <ChevronLeft aria-hidden className="size-5" />
         </button>
@@ -206,7 +199,7 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
           type="button"
           onClick={goToNext}
           aria-label="Layar berikutnya"
-          className="fixed right-4 top-1/2 z-40 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink"
+          className="fixed right-2 top-1/2 z-40 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink"
         >
           <ChevronRight aria-hidden className="size-5" />
         </button>

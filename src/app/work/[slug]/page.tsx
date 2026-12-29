@@ -6,6 +6,8 @@ import ButtonLink from "@/components/ButtonLink";
 import Footer from "@/components/Footer";
 import { getProject, projects } from "@/data/projects";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }

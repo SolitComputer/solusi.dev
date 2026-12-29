@@ -4,19 +4,13 @@ import ParallaxImage from "./ParallaxImage";
 import Reveal from "./Reveal";
 
 function ProjectCard({ project }: { project: Project }) {
-  const isWide = project.size === "wide";
-
   return (
     <article className="group relative">
-      <div
-        className={`relative overflow-hidden rounded-xl border border-line bg-card lg:aspect-auto lg:h-[clamp(20rem,33vw,29rem)] ${
-          isWide ? "aspect-[7/5]" : "aspect-square"
-        }`}
-      >
+      <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-card">
         <ParallaxImage
           src={project.image.src}
           alt={project.image.alt}
-          sizes={isWide ? "(min-width: 64rem) 58vw, 94vw" : "(min-width: 64rem) 42vw, 94vw"}
+          sizes="(min-width: 64rem) 46vw, 94vw"
         />
       </div>
 
@@ -24,7 +18,7 @@ function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-2xl font-semibold tracking-[-0.025em] font-stretch-[110%]">{project.name}</h3>
         <p className="text-muted">
           {project.category}
-          {project.isConcept && ", project konsep"}
+          {project.isConcept && ", konsep"}
         </p>
       </div>
       <p className="mt-2 max-w-[32rem] leading-relaxed text-muted">{project.summary}</p>
@@ -44,19 +38,20 @@ export default function Portfolio() {
   return (
     <section id="portfolio" aria-labelledby="portfolio-heading" className="py-14 md:py-20">
       <div className="shell">
-        <Reveal>
-          <h2 id="portfolio-heading" className="display text-[clamp(2rem,5vw,3.5rem)]">
-            Contoh Karya.
+        <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end">
+          <h2 id="portfolio-heading" className="display display-section lg:col-span-7">
+            Contoh Karya Kami.
           </h2>
-          <p className="lead mt-5 max-w-[38rem]">
-            Lihat lebih dekat solusi digital yang kami rancang.
-            {hasConcepts && " Project bertanda konsep adalah eksplorasi desain, bukan pekerjaan klien."}
+          <p className="lead lg:col-span-4 lg:col-start-9">
+            {hasConcepts
+              ? "Project bertanda konsep adalah eksplorasi desain, bukan pekerjaan klien."
+              : "Lihat lebih dekat solusi digital yang kami rancang."}
           </p>
         </Reveal>
 
-        <ul className="mt-10 grid gap-x-8 gap-y-10 md:mt-14 lg:grid-cols-12 lg:gap-y-14">
+        <ul className="mt-10 grid gap-x-8 gap-y-10 md:mt-14 md:grid-cols-2 lg:gap-y-14">
           {projects.map((project) => (
-            <li key={project.slug} className={project.size === "wide" ? "lg:col-span-7" : "lg:col-span-5"}>
+            <li key={project.slug}>
               <Reveal>
                 <ProjectCard project={project} />
               </Reveal>

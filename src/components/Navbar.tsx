@@ -1,10 +1,10 @@
 "use client";
 
-import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Columns2, Menu, Rows2, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { toggleViewMode, useActivePanel, useViewMode } from "@/lib/view-mode";
 import ButtonLink from "./ButtonLink";
@@ -12,18 +12,50 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import ViewModeToggle from "./ViewModeToggle";
 
+const SECTION_IDS = ["home", "services", "portfolio", "about", "contact"] as const;
+
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [scrollActiveIndex, setScrollActiveIndex] = useState(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const { scrollY } = useScroll();
   const pathname = usePathname();
   const isHome = pathname === "/";
   const mode = useViewMode();
   const activePanel = useActivePanel();
   const isSlide = isHome && mode === "slide";
 
-  useMotionValueEvent(scrollY, "change", (value) => setIsScrolled(value > 16));
+  const getActiveIndex = useCallback(() => {
+    if (isSlide) return activePanel;
+    if (!isHome) return -1;
+    return scrollActiveIndex;
+  }, [isSlide, activePanel, isHome, scrollActiveIndex]);
+
+  useEffect(() => {
+    if (!isHome || isSlide) return;
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const midpoint = window.innerHeight / 3;
+        let active = 0;
+        for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+          const el = document.getElementById(SECTION_IDS[i]);
+          if (el && el.getBoundingClientRect().top <= midpoint) {
+            active = i;
+            break;
+          }
+        }
+        setScrollActiveIndex(active);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome, isSlide]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -47,14 +79,10 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  const isSolid = isScrolled || isOpen;
+  const currentActive = getActiveIndex();
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        isSolid ? "border-line bg-canvas/85 backdrop-blur-lg" : "border-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur-lg">
       <div className="shell flex h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/#home"
@@ -68,7 +96,7 @@ export default function Navbar() {
         <nav aria-label="Navigasi utama" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV_LINKS.map((link, index) => {
-              const isActive = isSlide && index === activePanel;
+              const isActive = currentActive === index;
               return (
                 <li key={link.href}>
                   <Link
