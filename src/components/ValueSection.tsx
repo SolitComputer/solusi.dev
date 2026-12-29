@@ -17,7 +17,7 @@ const values = [
 
 export default function ValueSection() {
   return (
-    <section aria-labelledby="value-heading" className="border-t border-line py-14 md:py-20">
+    <section aria-labelledby="value-heading" className="border-t border-line py-16 md:py-20">
       <div className="shell">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 id="value-heading" className="display display-section lg:col-span-7">

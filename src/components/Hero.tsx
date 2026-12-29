@@ -97,14 +97,14 @@ export default function Hero() {
         className="drafting-grid absolute inset-0 text-grid-line [mask-image:linear-gradient(to_bottom,transparent_10%,black_50%,transparent_95%)]"
       />
 
-      <div className="shell relative grid min-h-[calc(100dvh-4rem)] items-center gap-6 py-8 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
+      <div className="shell relative grid min-h-[calc(100dvh-3.5rem)] items-center gap-6 py-8 md:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.2fr] lg:gap-10">
         <div>
-          <h1 className="display text-[clamp(2.25rem,3.5vw,3.25rem)]">{SITE.tagline}</h1>
+          <h1 className="display text-[2.0625rem] md:text-[clamp(2.25rem,3.5vw,3.25rem)]">{SITE.tagline}</h1>
           <p className="lead mt-4 max-w-[30rem] lg:mt-5">
             Dari website yang menarik sampai sistem digital yang andal, kami membantu usaha Anda tampil
             profesional dan bekerja lebih efisien.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-7">
+          <div className="mt-6 flex gap-3 lg:mt-7">
             <ButtonLink href="/#contact">Mulai Project</ButtonLink>
             <ButtonLink href="/#portfolio" variant="secondary">
               Lihat Contoh Karya

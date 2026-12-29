@@ -33,11 +33,11 @@ export default async function Footer() {
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-5 max-w-[24rem] text-sm leading-relaxed text-muted">
-              Kami membantu pelaku usaha, sekolah, dan organisasi mewujudkan ide mereka menjadi solusi
-              digital yang profesional.
+              Membantu usaha, sekolah, dan organisasi mewujudkan ide jadi solusi digital.
             </p>
           </div>
 
+          {/* Mobile: 2 columns (Jelajahi + Ikuti). Desktop: 4 columns */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:col-span-8">
             <FooterColumn title="Jelajahi">
               {NAV_LINKS.map((link) => (
@@ -49,31 +49,8 @@ export default async function Footer() {
               ))}
             </FooterColumn>
 
-            <FooterColumn title="Layanan">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link href="/#services" className={linkClass}>
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
-            </FooterColumn>
-
-            <FooterColumn title="Kontak">
-              <li>
-                <a href={EMAIL_URL} className={linkClass}>
-                  {CONTACT.email}
-                </a>
-              </li>
-              <li>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  {CONTACT.whatsappDisplay}
-                </a>
-              </li>
-              <li className="py-1.5 text-muted">{CONTACT.address}</li>
-            </FooterColumn>
-
-            <FooterColumn title="Ikuti Kami">
+            {/* Ikuti: visible on all sizes. Layanan & Kontak: hidden on mobile */}
+            <FooterColumn title="Ikuti">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.label}>
                   <a href={social.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -82,13 +59,40 @@ export default async function Footer() {
                 </li>
               ))}
             </FooterColumn>
+
+            <div className="hidden md:block">
+              <FooterColumn title="Layanan">
+                {services.map((service) => (
+                  <li key={service.id}>
+                    <Link href="/#services" className={linkClass}>
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
+              </FooterColumn>
+            </div>
+
+            <div className="hidden md:block">
+              <FooterColumn title="Kontak">
+                <li>
+                  <a href={EMAIL_URL} className={linkClass}>
+                    {CONTACT.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {CONTACT.whatsappDisplay}
+                  </a>
+                </li>
+                <li className="py-1.5 text-muted">{CONTACT.address}</li>
+              </FooterColumn>
+            </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 md:flex-row md:items-baseline md:justify-between">
-          <p className="text-sm font-medium">Membangun Pengalaman Digital yang Berarti.</p>
+        <div className="mt-14 border-t border-line pt-6 pb-[env(safe-area-inset-bottom,0px)]">
           <p className="text-[0.8125rem] text-muted">
-            © {year} {SITE.name}. Hak cipta dilindungi.
+            © {year} {SITE.name}
           </p>
         </div>
       </div>

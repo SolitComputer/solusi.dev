@@ -29,7 +29,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="border-t border-line py-14 md:py-20">
+    <section id="about" aria-labelledby="about-heading" className="border-t border-line py-16 md:py-20">
       <div className="shell">
         <Reveal className="max-w-[58rem]">
           <h2 id="about-heading" className="display display-section">
@@ -42,11 +42,14 @@ export default function WhyChooseUs() {
         </Reveal>
 
         <Reveal className="mt-8 md:mt-14 lg:ml-[16.666%]">
-          <dl className="grid gap-x-16 gap-y-9 md:grid-cols-2 md:gap-y-14">
+          <dl className="divide-y divide-line md:grid md:grid-cols-2 md:gap-x-16 md:gap-y-14 md:divide-y-0">
             {reasons.map((reason) => (
-              <div key={reason.title} className="text-xl leading-[1.45] tracking-[-0.012em] md:text-[1.375rem]">
-                <dt className="inline font-semibold text-ink">{reason.title}. </dt>
-                <dd className="inline text-muted">{reason.description}</dd>
+              <div key={reason.title} className="py-6 first:pt-0 last:pb-0 md:py-0 md:text-[1.375rem]">
+                <dt className="text-[1.1875rem] font-semibold leading-tight tracking-[-0.02em] font-stretch-[110%] text-ink md:inline md:text-[1.375rem] md:leading-[1.45] md:tracking-[-0.012em]">
+                  {reason.title}
+                  <span className="hidden md:inline">. </span>
+                </dt>
+                <dd className="mt-2 leading-relaxed text-muted md:mt-0 md:inline md:leading-[1.45]">{reason.description}</dd>
               </div>
             ))}
           </dl>

@@ -26,7 +26,13 @@
   html {
     background: var(--color-canvas);
     color-scheme: dark;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-top: 5rem;
+    }
   }
 
   html.light {
@@ -48,6 +54,8 @@
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   :focus-visible {
@@ -122,11 +130,18 @@
 
 .home-panels.slide {
   display: flex;
-  height: calc(100dvh - 4rem);
-  margin-top: 4rem;
+  height: calc(100dvh - 3.5rem - 3.75rem);
+  margin-top: 3.5rem;
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+}
+
+@media (width >= 48rem) {
+  .home-panels.slide {
+    height: calc(100dvh - 4rem);
+    margin-top: 4rem;
+  }
 }
 
 .home-panels.slide::-webkit-scrollbar {

@@ -36,7 +36,7 @@ export default function Portfolio() {
   const hasConcepts = projects.some((project) => project.isConcept);
 
   return (
-    <section id="portfolio" aria-labelledby="portfolio-heading" className="py-14 md:py-20">
+    <section id="portfolio" aria-labelledby="portfolio-heading" className="py-16 md:py-20">
       <div className="shell">
         <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <h2 id="portfolio-heading" className="display display-section lg:col-span-7">

@@ -157,6 +157,9 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     if (current < PANEL_COUNT - 1) navigateToPanel(current + 1);
   }, []);
 
+  const isFirst = activePanel === 0;
+  const isLast = activePanel === PANEL_COUNT - 1;
+
   return (
     <>
       <div
@@ -177,9 +180,10 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
         ))}
       </div>
 
+      {/* Desktop: floating indicator + side arrows */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-line bg-canvas/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur-sm"
+        className="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 rounded-full border border-line bg-canvas/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur-sm md:block"
       >
         {activePanel + 1} dari {PANEL_COUNT}
       </div>
@@ -189,7 +193,7 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
           type="button"
           onClick={goToPrev}
           aria-label="Layar sebelumnya"
-          className="fixed left-2 top-1/2 z-40 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink"
+          className="fixed left-2 top-1/2 z-40 hidden -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink md:grid md:size-10"
         >
           <ChevronLeft aria-hidden className="size-5" />
         </button>
@@ -199,11 +203,40 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
           type="button"
           onClick={goToNext}
           aria-label="Layar berikutnya"
-          className="fixed right-2 top-1/2 z-40 -translate-y-1/2 grid size-10 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink"
+          className="fixed right-2 top-1/2 z-40 hidden -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink md:grid md:size-10"
         >
           <ChevronRight aria-hidden className="size-5" />
         </button>
       )}
+
+      {/* Mobile: bottom bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex h-[3.75rem] items-center justify-between border-t border-line bg-canvas/95 px-5 backdrop-blur-lg pb-[env(safe-area-inset-bottom,0px)] md:hidden">
+        <button
+          type="button"
+          onClick={goToPrev}
+          disabled={isFirst}
+          aria-label="Layar sebelumnya"
+          className={`grid size-11 place-items-center rounded-lg transition-colors active:bg-overlay-soft ${
+            isFirst ? "text-line-strong" : "text-muted"
+          }`}
+        >
+          <ChevronLeft aria-hidden className="size-5" />
+        </button>
+        <span aria-live="polite" className="text-sm font-medium text-muted">
+          {activePanel + 1} dari {PANEL_COUNT}
+        </span>
+        <button
+          type="button"
+          onClick={goToNext}
+          disabled={isLast}
+          aria-label="Layar berikutnya"
+          className={`grid size-11 place-items-center rounded-lg transition-colors active:bg-overlay-soft ${
+            isLast ? "text-line-strong" : "text-muted"
+          }`}
+        >
+          <ChevronRight aria-hidden className="size-5" />
+        </button>
+      </div>
     </>
   );
 }

@@ -10,7 +10,7 @@ export default function Services() {
   const [active, setActive] = useState(services[0]);
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-surface py-14 md:py-20 lg:py-5">
+    <section id="services" aria-labelledby="services-heading" className="bg-surface py-16 md:py-20 lg:py-5">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-5">
           <Reveal>

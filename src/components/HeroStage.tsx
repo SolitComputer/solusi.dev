@@ -48,7 +48,7 @@ export default function HeroStage({ wireframe, finished }: HeroStageProps) {
   const initialStyle: SeamStyle = { "--seam": `${START}%` };
 
   return (
-    <div className="relative">
+    <div className="relative -mr-5 md:mr-0">
       <div
         ref={stageRef}
         style={initialStyle}

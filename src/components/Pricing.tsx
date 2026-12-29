@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function Pricing() {
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="py-14 md:py-20">
+    <section id="pricing" aria-labelledby="pricing-heading" className="py-16 md:py-20">
       <div className="shell">
         <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <h2 id="pricing-heading" className="display display-section lg:col-span-7">
@@ -18,7 +18,7 @@ export default function Pricing() {
         <Reveal className="mt-10 md:mt-14">
           <div className="grid divide-y divide-line rounded-2xl border border-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {plans.map((plan) => (
-              <div key={plan.name} className="flex flex-col px-6 py-8 md:px-7 lg:px-8">
+              <div key={plan.name} className={`flex flex-col px-6 py-8 md:px-7 lg:px-8 ${plan.recommended ? "border-l-[3px] border-l-accent md:border-l-0" : ""}`}>
                 <div className="flex items-center gap-3">
                   <h3 className="text-xl font-semibold tracking-[-0.02em] font-stretch-[110%]">
                     {plan.name}
@@ -53,7 +53,7 @@ export default function Pricing() {
                     href={getWhatsAppUrl(plan.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex w-full items-center justify-center rounded-lg py-3.5 font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] ${
+                    className={`flex min-h-13 w-full items-center justify-center rounded-lg font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] ${
                       plan.recommended
                         ? "bg-accent text-on-accent hover:bg-accent-strong"
                         : "border border-line-strong text-ink hover:border-line-hover hover:bg-overlay-soft"
