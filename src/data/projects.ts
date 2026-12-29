@@ -29,7 +29,7 @@ export const projects: Project[] = [
       "Rangka menunjukkan bagaimana perusahaan konstruksi bisa tampil profesional di internet tanpa banyak teks. Satu kalimat utama dan satu gambar sudah cukup mewakili, dan tombol minta penawaran selalu terlihat di setiap halaman.",
     features: ["Galeri proyek", "Halaman layanan", "Formulir minta penawaran", "Informasi perusahaan dan keselamatan kerja"],
     image: {
-      src: "/projects/rangka.webp",
+      src: "/projects/rangka-id.webp",
       alt: "Halaman utama Rangka dengan judul besar di atas gambar sketsa jembatan rangka baja",
       width: 2000,
       height: 1400,
@@ -46,7 +46,7 @@ export const projects: Project[] = [
       "Stockroom menggambarkan sistem inventaris untuk toko yang menjual barang satuan. Setiap unit punya nomor seri, kondisi, dan status sendiri, jadi staf bisa langsung tahu mana yang siap jual dan mana yang masih diservis.",
     features: ["Pelacakan unit per nomor seri", "Penilaian kondisi barang", "Status servis", "Stok opname"],
     image: {
-      src: "/projects/stockroom.webp",
+      src: "/projects/stockroom-id.webp",
       alt: "Tabel Stockroom menampilkan daftar laptop dengan nomor seri, kondisi, dan status",
       width: 1500,
       height: 1488,
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       "Lereng menggambarkan toko online untuk roastery kecil. Katalognya terlihat seperti rak pajangan, dan memilih jenis gilingan lalu memasukkan ke keranjang cuma butuh dua ketukan.",
     features: ["Katalog produk", "Pilihan jenis gilingan", "Keranjang belanja dan checkout", "Kelola pesanan"],
     image: {
-      src: "/projects/lereng.webp",
+      src: "/projects/lereng-id.webp",
       alt: "Dua layar HP menampilkan katalog kopi Lereng dan halaman detail produk",
       width: 1500,
       height: 1488,
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       "Kelas menggambarkan administrasi sekolah dalam satu tempat. Jadwal mingguan jadi halaman utama, karena itu pertanyaan yang paling sering ditanyakan guru dan siswa.",
     features: ["Jadwal mingguan", "Absensi", "Tugas", "Rapor"],
     image: {
-      src: "/projects/kelas.webp",
+      src: "/projects/kelas-id.webp",
       alt: "Jadwal mingguan Kelas dengan pelajaran ditampilkan sebagai blok warna dari Senin sampai Jumat",
       width: 2000,
       height: 1400,

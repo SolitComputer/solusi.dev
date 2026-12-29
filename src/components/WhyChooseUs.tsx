@@ -29,7 +29,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="border-t border-line py-16 md:py-24">
+    <section id="about" aria-labelledby="about-heading" className="border-t border-line py-14 md:py-20">
       <div className="shell">
         <Reveal className="max-w-[58rem]">
           <h2 id="about-heading" className="display display-section">
@@ -41,7 +41,7 @@ export default function WhyChooseUs() {
           </p>
         </Reveal>
 
-        <Reveal className="mt-10 md:mt-16 lg:ml-[16.666%]">
+        <Reveal className="mt-8 md:mt-14 lg:ml-[16.666%]">
           <dl className="grid gap-x-16 gap-y-9 md:grid-cols-2 md:gap-y-14">
             {reasons.map((reason) => (
               <div key={reason.title} className="text-xl leading-[1.45] tracking-[-0.012em] md:text-[1.375rem]">

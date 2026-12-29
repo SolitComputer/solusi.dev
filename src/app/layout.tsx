@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
 import { SITE } from "@/lib/constants";
@@ -39,15 +38,15 @@ export const viewport: Viewport = {
   colorScheme: "dark light",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.add("light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f8fafc")}}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.add("light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f8fafc")}var v=localStorage.getItem("viewMode");if(v==="slide")document.documentElement.dataset.viewMode="slide"}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" data-scroll-behavior="smooth" className={`${monaSans.variable} antialiased`}>
+    <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning className={`${monaSans.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <Navbar />
           <main id="main">{children}</main>
-          <Footer />
         </MotionProvider>
       </body>
     </html>

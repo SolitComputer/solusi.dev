@@ -10,8 +10,8 @@ export default function Services() {
   const [active, setActive] = useState(services[0]);
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-surface py-16 md:py-24">
-      <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <section id="services" aria-labelledby="services-heading" className="bg-surface py-14 md:py-20">
+      <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <Reveal>
@@ -23,7 +23,7 @@ export default function Services() {
               </p>
             </Reveal>
 
-            <div className="mt-12 hidden overflow-hidden rounded-xl border border-line bg-canvas p-4 lg:block">
+            <div className="mt-10 hidden overflow-hidden rounded-xl border border-line bg-canvas p-4 lg:block">
               <AnimatePresence mode="wait" initial={false}>
                 <m.div
                   key={active.id}
@@ -48,7 +48,7 @@ export default function Services() {
               <li
                 key={service.id}
                 onPointerEnter={() => setActive(service)}
-                className="grid grid-cols-[auto_1fr] gap-x-5 border-t border-line py-8 last:border-b md:gap-x-8 lg:py-10"
+                className="grid grid-cols-[auto_1fr] gap-x-5 border-t border-line py-7 last:border-b md:gap-x-8 lg:py-8"
               >
                 <Icon
                   aria-hidden

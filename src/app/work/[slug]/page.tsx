@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ButtonLink from "@/components/ButtonLink";
+import Footer from "@/components/Footer";
 import { getProject, projects } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -41,6 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   if (!project) notFound();
 
   return (
+    <>
     <article className="shell pt-24 pb-16 md:pt-28 md:pb-24">
       <Link
         href="/#portfolio"
@@ -101,5 +103,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </div>
     </article>
+    <Footer />
+    </>
   );
 }

@@ -35,7 +35,7 @@ export default function WorkProcess() {
   const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section aria-labelledby="process-heading" className="bg-surface py-16 md:py-24">
+    <section aria-labelledby="process-heading" className="bg-surface py-14 md:py-20">
       <div className="shell">
         <Reveal>
           <h2 id="process-heading" className="display display-section">
