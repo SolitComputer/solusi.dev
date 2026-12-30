@@ -126,6 +126,20 @@
   display: block;
 }
 
+/* ---------- Panel gambar Layanan ---------- */
+
+.service-panel {
+  --panel-glow: 20%;
+  background:
+    radial-gradient(70% 60% at 50% 100%, color-mix(in oklab, var(--color-accent) var(--panel-glow), transparent), transparent 70%),
+    radial-gradient(40% 55% at 100% 60%, color-mix(in oklab, var(--color-accent) calc(var(--panel-glow) / 2), transparent), transparent 75%),
+    var(--color-canvas);
+}
+
+.light .service-panel {
+  --panel-glow: 9%;
+}
+
 /* ---------- Mode Geser (slider) ---------- */
 
 .home-panels.slide {
@@ -153,5 +167,18 @@
   height: 100%;
   overflow-y: auto;
   scroll-snap-align: start;
+}
+
+/* Layanan: latar penuh sampai bawah jendela, dan ruang di kiri/kanan untuk tombol panah. */
+@media (width >= 48rem) {
+  .home-panels.slide #services {
+    min-height: 100%;
+  }
+
+  /* Minimal 4rem dari tepi jendela (panah: 0,5rem + 2,5rem). Di layar lebar, ruang di
+     samping shell sudah cukup, jadi padding kembali 2,5rem dan isi sejajar navbar. */
+  .home-panels.slide #services > .shell {
+    padding-inline: max(2.5rem, calc(4rem - max(0px, (100vw - 82rem) / 2)));
+  }
 }
 

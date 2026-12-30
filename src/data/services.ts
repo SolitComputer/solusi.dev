@@ -14,6 +14,10 @@ export type Service = {
   title: string;
   description: string;
   icon: LucideIcon;
+  /** Nama dasar file di public/services: [image]-sketsa-gelap/-sketsa-terang/-jadi.webp */
+  image: string;
+  /** Teks alt untuk gambar hasil jadi. */
+  imageAlt: string;
 };
 
 export const services: Service[] = [
@@ -23,6 +27,8 @@ export const services: Service[] = [
     description:
       "Memperkenalkan usaha Anda secara profesional dan membangun kepercayaan. Cocok untuk CV, PT, kantor hukum, atau klinik.",
     icon: Building2,
+    image: "profil-perusahaan",
+    imageAlt: "Contoh tampilan website profil perusahaan di laptop dan HP",
   },
   {
     id: "information-system",
@@ -30,6 +36,8 @@ export const services: Service[] = [
     description:
       "Mengelola data karyawan, inventaris, dan laporan. Cocok untuk sekolah, toko, dan kantor yang masih pakai spreadsheet.",
     icon: LayoutDashboard,
+    image: "sistem-informasi",
+    imageAlt: "Contoh tampilan dashboard sistem informasi di laptop dan HP",
   },
   {
     id: "e-commerce",
@@ -37,6 +45,8 @@ export const services: Service[] = [
     description:
       "Katalog produk, keranjang belanja, dan pemesanan di satu tempat. Cocok untuk toko yang ingin jualan lewat website sendiri.",
     icon: ShoppingBag,
+    image: "toko-online",
+    imageAlt: "Contoh tampilan toko online di laptop dan HP",
   },
   {
     id: "landing-page",
@@ -44,6 +54,8 @@ export const services: Service[] = [
     description:
       "Satu halaman untuk mempromosikan produk atau layanan, supaya pengunjung langsung menghubungi atau membeli.",
     icon: PanelsTopLeft,
+    image: "landing-page",
+    imageAlt: "Contoh tampilan landing page promosi di laptop dan HP",
   },
   {
     id: "web-app",
@@ -51,5 +63,7 @@ export const services: Service[] = [
     description:
       "Dibuat khusus sesuai proses kerja Anda. Cocok untuk kebutuhan seperti pemesanan, penjadwalan, atau dashboard.",
     icon: AppWindow,
+    image: "aplikasi-web",
+    imageAlt: "Contoh tampilan aplikasi web penjadwalan di laptop dan HP",
   },
 ];
