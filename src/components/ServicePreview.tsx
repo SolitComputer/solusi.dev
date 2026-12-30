@@ -4,21 +4,23 @@ import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { services } from "@/data/services";
+import CompareStage, { type CompareStageHandle } from "./CompareStage";
 
-/** Lama sketsa tampil, lama garis menyapu, dan jatah waktu tiap layanan saat putaran otomatis (ms). */
-const SKETCH_HOLD = 300;
-const SWEEP = 950;
+/** Saat layanan berganti: sketsa tampil sebentar, lalu garis bergerak dari kanan ke posisi diam (detik). */
+const SKETCH_HOLD = 0.3;
+const MOVE = 1;
+/** Posisi garis, dalam persen dari kiri. START dibatasi EDGE, jadi pegangan tetap di dalam panel. */
+const START = 100;
+const REST = 28;
+const EDGE = 24;
+/** Jatah waktu tiap layanan saat putaran otomatis (ms). */
 const AUTOPLAY_STEP = 2600;
-const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 
 /** Kelima layanan satu kali, lalu kembali ke layanan pertama dan berhenti di sana. */
 const AUTOPLAY_ORDER = [...services.map((_, index) => index), 0];
 
 /** Bagian panel yang harus terlihat sebelum putaran otomatis dimulai. */
 const START_RATIO = 0.6;
-
-/** Gambar mengisi panel dikurangi jarak dalam 3,5% di kiri dan kanan. */
-const SIZES = "(min-width: 82rem) 29rem, 36vw";
 
 /** Putaran otomatis cukup sekali per kunjungan, juga setelah pindah Mode Scroll/Geser. */
 let autoplayUsed = false;
@@ -35,10 +37,12 @@ type ServicePreviewProps = {
   className?: string;
 };
 
+type Layers = { sketch: (HTMLDivElement | null)[]; final: (HTMLDivElement | null)[] };
+
 export default function ServicePreview({ ref, onAutoplayStep, className = "" }: ServicePreviewProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const sweepRef = useRef<HTMLDivElement>(null);
-  const layersRef = useRef<(HTMLDivElement | null)[]>([]);
+  const stageRef = useRef<CompareStageHandle>(null);
+  const layersRef = useRef<Layers>({ sketch: [], final: [] });
   const directorRef = useRef<Director | null>(null);
   const onStepRef = useRef(onAutoplayStep);
   const [nearby, setNearby] = useState(false);
@@ -54,7 +58,7 @@ export default function ServicePreview({ ref, onAutoplayStep, className = "" }: 
     const panel = panelRef.current;
     if (!panel) return;
 
-    const director = new Director(layersRef.current, sweepRef, (index) => onStepRef.current(index));
+    const director = new Director(layersRef.current, stageRef, (index) => onStepRef.current(index));
     directorRef.current = director;
 
     let inView = false;
@@ -103,30 +107,29 @@ export default function ServicePreview({ ref, onAutoplayStep, className = "" }: 
     if (nearby) directorRef.current?.sync();
   }, [nearby]);
 
-  return (
-    <div
-      ref={panelRef}
-      id="services-preview"
-      className={`service-panel relative aspect-[960/616] overflow-hidden rounded-xl border border-line ${className}`}
-    >
+  /**
+   * Gambar asli (1680 px) dikirim apa adanya, tanpa diperkecil dan dikompres ulang oleh
+   * Next.js, supaya teks kecil di dalamnya tetap tajam di layar 1,5x dan 2x. Berkasnya
+   * WebP 40-80 KB, dan hanya sketsa tema yang aktif yang diunduh.
+   */
+  const layer = (kind: keyof Layers) => (
+    <div className="absolute inset-[3.5%]">
       {services.map((service, index) =>
         index === 0 || nearby ? (
           <div
             key={service.id}
             ref={(element) => {
-              layersRef.current[index] = element;
+              layersRef.current[kind][index] = element;
             }}
-            className={`absolute inset-[3.5%] ${index === 0 ? "" : "invisible"}`}
+            className={`absolute inset-0 ${index === 0 ? "" : "invisible"}`}
           >
-            {/* Tiap gambar ada di dalam "jendela" overflow-hidden. Saat menyapu, jendela digeser
-                dan isinya digeser berlawanan, jadi gambar diam di tempat sementara tepinya ikut garis. */}
-            <div data-sketch className="invisible absolute inset-0 overflow-hidden">
-              <div className="absolute inset-0">
+            {kind === "sketch" ? (
+              <>
                 <Image
                   src={`/services/${service.image}-sketsa-gelap.webp`}
                   alt=""
                   fill
-                  sizes={SIZES}
+                  unoptimized
                   draggable={false}
                   className="wireframe-dark select-none"
                 />
@@ -134,65 +137,72 @@ export default function ServicePreview({ ref, onAutoplayStep, className = "" }: 
                   src={`/services/${service.image}-sketsa-terang.webp`}
                   alt=""
                   fill
-                  sizes={SIZES}
+                  unoptimized
                   draggable={false}
                   className="wireframe-light select-none"
                 />
-              </div>
-            </div>
-            <div data-final className="absolute inset-0 overflow-hidden">
-              <div className="absolute inset-0">
-                <Image
-                  src={`/services/${service.image}-jadi.webp`}
-                  alt={service.imageAlt}
-                  fill
-                  sizes={SIZES}
-                  draggable={false}
-                  className="select-none"
-                />
-              </div>
-            </div>
+              </>
+            ) : (
+              <Image
+                src={`/services/${service.image}-jadi.webp`}
+                alt={service.imageAlt}
+                fill
+                unoptimized
+                draggable={false}
+                className="select-none"
+              />
+            )}
           </div>
         ) : null,
       )}
+    </div>
+  );
 
-      <div
-        ref={sweepRef}
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-[3.5%] left-[3.5%] opacity-0"
-      >
-        <div className="absolute inset-y-0 left-0 w-20 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--color-accent)_24%,transparent),transparent)]" />
-        <div className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-accent-soft shadow-[0_0_16px_2px_var(--color-accent)]" />
-      </div>
+  return (
+    <div
+      ref={panelRef}
+      id="services-preview"
+      className={`service-panel relative aspect-[960/616] overflow-hidden rounded-xl border border-line ${className}`}
+    >
+      <CompareStage
+        ref={stageRef}
+        sketch={layer("sketch")}
+        finished={layer("final")}
+        label="Bandingkan sketsa dengan hasil jadi"
+        initial={REST}
+        edge={EDGE}
+        className="absolute inset-0"
+        lineClassName="inset-y-0"
+        handleClassName="size-10"
+        iconClassName="size-4"
+        onUserInput={() => directorRef.current?.userInput()}
+      />
     </div>
   );
 }
 
-const shift = (percent: number) => ({ transform: `translateX(${percent}%)` });
-
 /**
- * Mengatur lapisan gambar: lapisan mana yang tampil, animasi sketsa ke hasil jadi, dan
- * putaran otomatis. Semua perubahan tampilan terjadi lewat DOM dan Web Animations
- * (transform dan opacity, dijalankan compositor), tanpa render ulang React tiap frame.
+ * Mengatur layanan mana yang tampil, gerakan garis saat layanan berganti, dan putaran
+ * otomatis. Pergantian terjadi lewat DOM (visibility), tanpa render ulang React.
  *
- * Saat diam, sketsa disembunyikan dengan visibility, bukan dengan menggeser jendelanya:
- * Chrome tidak memuat gambar lazy yang terpotong penuh, jadi gambarnya tidak akan siap.
+ * Layanan yang tidak aktif disembunyikan dengan visibility, bukan display atau clip-path:
+ * Chrome tidak memuat gambar lazy yang tidak punya kotak atau terpotong penuh.
  */
 class Director {
   private requested = 0;
   private shown = 0;
   private token = 0;
+  /** Token pergantian saat pengunjung terakhir menggeser garis. */
+  private inputToken = -1;
   private live = false;
   private primed = false;
   private reduceMotion = false;
   private autoplay: "idle" | "running" | "done" = autoplayUsed ? "done" : "idle";
-  private animations: Animation[] = [];
-  private styled: HTMLElement[] = [];
   private timer: Animation | null = null;
 
   constructor(
-    private readonly layers: (HTMLDivElement | null)[],
-    private readonly sweep: { readonly current: HTMLDivElement | null },
+    private readonly layers: Layers,
+    private readonly stage: { readonly current: CompareStageHandle | null },
     private readonly onAutoplayStep: (index: number) => void,
   ) {}
 
@@ -201,6 +211,14 @@ class Director {
     this.stopAutoplay();
     if (index === this.requested && !this.primed) return;
     void this.present(index, !this.reduceMotion);
+  }
+
+  /** Pengunjung menggeser garis: putaran otomatis berhenti, garis tetap di tempatnya. */
+  userInput() {
+    autoplayUsed = true;
+    this.stopAutoplay();
+    this.primed = false;
+    this.inputToken = this.token;
   }
 
   startAutoplay() {
@@ -212,9 +230,12 @@ class Director {
 
   setLive(live: boolean) {
     this.live = live;
-    for (const animation of this.timeline()) {
-      if (live && animation.playState === "paused") animation.play();
-      if (!live && animation.playState === "running") animation.pause();
+    if (live) {
+      this.stage.current?.resume();
+      if (this.timer?.playState === "paused") this.timer.play();
+    } else {
+      this.stage.current?.pause();
+      if (this.timer?.playState === "running") this.timer.pause();
     }
   }
 
@@ -222,9 +243,12 @@ class Director {
     this.reduceMotion = reduce;
     if (reduce) {
       this.stopAutoplay();
-      void this.present(this.requested, false);
-    } else if (this.autoplay === "idle") {
-      this.prime();
+      this.primed = false;
+      this.stage.current?.set(REST);
+    } else if (this.autoplay === "idle" && this.shown === 0) {
+      // Sebelum putaran otomatis dimulai, layanan pertama menunggu dalam keadaan sketsa.
+      this.stage.current?.set(START);
+      this.primed = true;
     }
   }
 
@@ -235,22 +259,13 @@ class Director {
 
   destroy() {
     this.stopAutoplay();
-    this.clear();
+    this.stage.current?.stop();
   }
 
   private stopAutoplay() {
     this.autoplay = "done";
     this.timer?.cancel();
     this.timer = null;
-  }
-
-  /** Sebelum putaran otomatis dimulai, layanan pertama menunggu dalam keadaan sketsa. */
-  private prime() {
-    const parts = this.parts(0);
-    if (!parts || this.requested !== 0) return;
-    this.style(parts.sketch, "visible");
-    this.style(parts.final, "hidden");
-    this.primed = true;
   }
 
   private async autoplayStep(step: number) {
@@ -277,99 +292,44 @@ class Director {
   }
 
   /**
-   * Ganti ke lapisan `index`. Lapisan lama tetap tampil sampai gambar yang baru siap
+   * Ganti ke layanan `index`. Layanan lama tetap tampil sampai gambar yang baru siap
    * digambar, lalu keduanya ditukar dalam satu frame sehingga tidak ada kedipan.
    */
-  private async present(index: number, sweep: boolean) {
+  private async present(index: number, animate: boolean) {
     const token = ++this.token;
     this.requested = index;
-    const layer = this.layers[index];
-    if (!layer) return false;
+    const sketch = this.layers.sketch[index];
+    const final = this.layers.final[index];
+    if (!sketch || !final) return false;
 
-    await decodeVisibleImages(layer);
+    await decodeVisibleImages([sketch, final]);
     if (token !== this.token) return false;
 
-    this.clear();
-    this.layers.forEach((element, i) => {
-      if (element) element.style.visibility = i === index ? "visible" : "hidden";
-    });
-    this.shown = index;
-    if (sweep) this.animate(index);
-    return true;
-  }
-
-  private animate(index: number) {
-    const parts = this.parts(index);
-    if (!parts) return;
-
-    const timing: KeyframeAnimationOptions = {
-      delay: SKETCH_HOLD,
-      duration: SWEEP,
-      easing: EASE,
-      fill: "both",
-    };
-    const { sketch, final } = parts;
-    this.style(sketch, "visible");
-
-    const animations = [
-      // Hasil jadi terbuka dari kiri, sketsa tertutup dari kiri, garis berada di tepinya.
-      final.animate([shift(-100), shift(0)], timing),
-      (final.firstElementChild as HTMLElement).animate([shift(100), shift(0)], timing),
-      sketch.animate([shift(0), shift(100)], timing),
-      (sketch.firstElementChild as HTMLElement).animate([shift(0), shift(-100)], timing),
-    ];
-    const line = this.sweep.current;
-    if (line) {
-      animations.push(
-        line.animate(
-          [
-            { ...shift(0), opacity: 0 },
-            { opacity: 1, offset: 0.06 },
-            { opacity: 1, offset: 0.9 },
-            { ...shift(100), opacity: 0 },
-          ],
-          timing,
-        ),
-      );
+    for (const group of [this.layers.sketch, this.layers.final]) {
+      group.forEach((element, i) => {
+        if (element) element.style.visibility = i === index ? "visible" : "hidden";
+      });
     }
-
-    // Keadaan akhir sama dengan gaya dasar (hasil jadi utuh, sketsa dan garis tersembunyi),
-    // jadi animasi yang selesai cukup dilepas.
-    animations[0].onfinish = () => {
-      if (this.animations === animations) this.clear();
-    };
-    this.animations = animations;
-    if (!this.live) for (const animation of animations) animation.pause();
-  }
-
-  /** Lepas animasi dan gaya sementara; yang tersisa adalah hasil jadi utuh. */
-  private clear() {
-    for (const animation of this.animations) animation.cancel();
-    this.animations = [];
-    for (const element of this.styled) element.style.removeProperty("visibility");
-    this.styled = [];
+    this.shown = index;
     this.primed = false;
-  }
 
-  private style(element: HTMLElement, visibility: "visible" | "hidden") {
-    element.style.visibility = visibility;
-    this.styled.push(element);
-  }
-
-  private timeline() {
-    return this.timer ? [...this.animations, this.timer] : this.animations;
-  }
-
-  private parts(index: number) {
-    const layer = this.layers[index];
-    const sketch = layer?.querySelector<HTMLElement>("[data-sketch]");
-    const final = layer?.querySelector<HTMLElement>("[data-final]");
-    return sketch && final ? { sketch, final } : null;
+    // Garis yang baru digeser pengunjung tidak ditarik kembali.
+    if (this.inputToken === token) return true;
+    const stage = this.stage.current;
+    if (animate) {
+      stage?.play({ from: START, to: REST, duration: MOVE, delay: SKETCH_HOLD });
+      if (!this.live) stage?.pause();
+    } else {
+      stage?.set(REST);
+    }
+    return true;
   }
 }
 
 /** Tunggu gambar yang sedang dipakai (bukan sketsa tema lain) selesai diunduh dan didekode. */
-function decodeVisibleImages(layer: HTMLElement) {
-  const images = Array.from(layer.querySelectorAll("img")).filter((image) => image.getClientRects().length > 0);
+function decodeVisibleImages(layers: HTMLElement[]) {
+  const images = layers
+    .flatMap((layer) => Array.from(layer.querySelectorAll("img")))
+    .filter((image) => image.getClientRects().length > 0);
   return Promise.all(images.map((image) => image.decode().catch(() => undefined)));
 }
