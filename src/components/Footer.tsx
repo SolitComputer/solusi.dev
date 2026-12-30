@@ -25,6 +25,8 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
 
 export default async function Footer() {
   const year = await getCurrentYear();
+  // Email lebih lebar dari kolom Kontak: boleh pindah baris setelah "@".
+  const [emailUser, emailDomain] = CONTACT.email.split("@");
 
   return (
     <footer className="pt-16 pb-8 md:pt-20">
@@ -75,8 +77,9 @@ export default async function Footer() {
             <div className="hidden md:block">
               <FooterColumn title="Kontak">
                 <li>
-                  <a href={EMAIL_URL} className={linkClass}>
-                    {CONTACT.email}
+                  <a href={EMAIL_URL} className={`${linkClass} [overflow-wrap:anywhere]`}>
+                    {emailUser}@<wbr />
+                    {emailDomain}
                   </a>
                 </li>
                 <li>

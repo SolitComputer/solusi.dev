@@ -4,6 +4,9 @@ import ButtonLink from "./ButtonLink";
 import Reveal from "./Reveal";
 
 export default function ContactCTA() {
+  // Email lebih lebar dari kartu di HP 360px: boleh pindah baris setelah "@".
+  const [emailUser, emailDomain] = CONTACT.email.split("@");
+
   return (
     <section
       id="contact"
@@ -34,7 +37,7 @@ export default function ContactCTA() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-line bg-card/50">
+        <div className="min-w-0 rounded-2xl border border-line bg-card/50">
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -51,9 +54,12 @@ export default function ContactCTA() {
             href={EMAIL_URL}
             className="flex items-center justify-between border-b border-line p-6 transition-colors active:bg-overlay-soft md:px-8 md:py-6"
           >
-            <div>
+            <div className="min-w-0">
               <p className="text-sm text-muted">Email</p>
-              <p className="mt-1 text-lg font-semibold">{CONTACT.email}</p>
+              <p className="mt-1 text-lg font-semibold [overflow-wrap:anywhere]">
+                {emailUser}@<wbr />
+                {emailDomain}
+              </p>
             </div>
             <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />
           </a>

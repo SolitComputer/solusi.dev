@@ -29,21 +29,17 @@ export const SITE = {
 } as const;
 
 export const CONTACT = {
-  // PLACEHOLDER: format internasional tanpa tanda + dan tanpa spasi.
-  whatsappNumber: "6280000000000",
-  // PLACEHOLDER: teks nomor yang tampil di footer.
-  whatsappDisplay: "+62 800 0000 0000",
-  // PLACEHOLDER
-  email: "hello@example.com",
-  // PLACEHOLDER
-  address: "Your office address",
+  // Format internasional tanpa tanda + dan tanpa spasi, untuk link wa.me.
+  whatsappNumber: "6285286674331",
+  // Teks nomor yang tampil di halaman.
+  whatsappDisplay: "+62 852-8667-4331",
+  email: "programmer.solit03@gmail.com",
+  address: "Kav. Adikarya No. 77, Rangkapan Jaya, Kec. Pancoran Mas, Kota Depok, Jawa Barat 16435",
 } as const;
 
-// PLACEHOLDER: ganti dengan URL akun resmi.
+// Akun resmi. Tambahkan baris baru di sini bila ada akun lain.
 export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/solusi.dev" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "TikTok", href: "https://www.tiktok.com/" },
 ] as const;
 
 export const NAV_LINKS = [
