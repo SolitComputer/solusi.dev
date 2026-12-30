@@ -3,50 +3,61 @@ import { CONTACT } from "@/lib/constants";
 export type PricingPlan = {
   name: string;
   description: string;
-  /** Contoh alamat web, hanya tampilan (bukan link). Bagian sebelum titik pertama ditulis tebal. */
-  exampleAddress: string;
+  /**
+   * Contoh alamat, hanya tampilan (bukan link atau kolom isian).
+   * web: alamat web, bagian sebelum titik pertama ditulis tebal. file: website diserahkan sebagai file.
+   */
+  address: { kind: "web" | "file"; text: string };
   price: string;
+  /** Baris di bawah harga, misalnya biaya tahun berikutnya. */
+  priceNote: string;
   features: string[];
   recommended?: boolean;
 };
 
-export const PRICING_NOTE = "Harga bisa bertambah kalau ada fitur tambahan. Kami beri tahu dulu sebelum mulai.";
+export const PRICING_NOTE = "Fitur tambahan ada biayanya, kami beri tahu dulu.";
 
 export const plans: PricingPlan[] = [
   {
-    name: "Website Saja",
-    description: "Anda sudah punya domain sendiri.",
-    exampleAddress: "domain-anda.com",
+    name: "Landing Page",
+    description: "Untuk promosi produk, jasa, atau acara.",
+    address: { kind: "file", text: "File website, belum online" },
     price: "Rp450 ribu",
-    features: ["Dipasang ke domain Anda", "Nyaman dibuka di HP", "Tombol chat WhatsApp"],
+    priceNote: "Sekali bayar",
+    features: ["1 halaman, nyaman di HP", "Tombol chat WhatsApp", "File diserahkan ke Anda", "1x revisi"],
   },
   {
-    name: "Website + Subdomain",
-    description: "Alamat web langsung dari kami.",
-    exampleAddress: "namausaha.solusi.dev",
+    name: "Website Mini",
+    description: "Untuk usaha yang baru mulai online.",
+    address: { kind: "web", text: "namausaha.solusi.dev" },
     price: "Rp700 ribu",
-    features: ["Subdomain kami siapkan", "Nyaman dibuka di HP", "Tombol chat WhatsApp"],
+    priceNote: "Tahun berikutnya Rp300 ribu",
+    features: ["Sampai 3 halaman, nyaman di HP", "Tombol WhatsApp dan peta lokasi", "Subdomain, online 1 tahun", "2x revisi"],
   },
   {
-    name: "Website + Domain",
-    description: "Alamat web atas nama usaha Anda.",
-    exampleAddress: "namausaha.com",
+    name: "Website Profil Usaha",
+    description: "Untuk usaha yang ingin tampil resmi.",
+    address: { kind: "web", text: "namausaha.com" },
     price: "Rp1,2 juta",
+    priceNote: "Tahun berikutnya Rp500 ribu",
     recommended: true,
-    features: ["Domain .com atau .id kami daftarkan", "Nyaman dibuka di HP", "Tombol chat WhatsApp"],
+    features: [
+      "Sampai 5 halaman, nyaman di HP",
+      "WhatsApp, peta, dan formulir kontak",
+      "Domain .com atau .id, online 1 tahun",
+      "3x revisi",
+    ],
   },
 ];
 
-/** Keterangan di bawah paket. */
-export const databaseAddOn = {
-  title: "Tambah database",
-  price: "Rp300 ribu",
-  description: "Untuk menyimpan data, misalnya pesanan atau daftar produk.",
-};
+/** Tampil di bawah paket: "Tambahan: halaman Rp150 ribu, database Rp300 ribu." */
+export const addOns = [
+  { name: "halaman", price: "Rp150 ribu" },
+  { name: "database", price: "Rp300 ribu" },
+];
 
 export const customQuote = {
-  title: "Butuh toko online atau sistem?",
-  description: "Harganya menyesuaikan kebutuhan.",
+  question: "Butuh toko online atau sistem?",
   linkLabel: "Tanya harga",
   message: "Halo solusi.dev, saya ingin tanya harga untuk toko online atau sistem.",
 };

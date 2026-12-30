@@ -195,15 +195,17 @@
 
 /* ---------- Harga (/#harga) ---------- */
 
-/* Latar kartu paket dan latar biru tipis paket Rekomendasi. */
+/* Latar kartu paket, latar biru tipis paket Rekomendasi, dan garis putus-putus kolom "File website". */
 #harga {
   --plan-bg: var(--color-surface);
   --plan-recommended-bg: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
+  --plan-dashed-border: var(--color-line-strong);
 }
 
 html.light #harga {
   --plan-bg: #ffffff;
   --plan-recommended-bg: color-mix(in srgb, var(--color-accent) 5%, #ffffff);
+  --plan-dashed-border: var(--color-line);
 }
 
 /* Yang harus berhenti tepat di bawah navbar adalah judul harga, bukan tepi atas section.
