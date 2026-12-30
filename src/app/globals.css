@@ -184,6 +184,15 @@
   }
 }
 
+/* Jendela desktop sempit dan pendek (lebar 1024–1099px, tinggi di bawah 720px, mis. 1024x700):
+   deskripsi layanan jadi tiga baris dan daftarnya ±5px lebih tinggi dari layar. Jarak antar-item
+   dirapatkan dari 0,625rem ke 0,5rem supaya Layanan tetap satu layar tanpa gulir. */
+@media (64rem <= width < 68.75rem) and (height < 45rem) {
+  .home-panels.slide #services > .shell > ul > li {
+    padding-block: 0.5rem;
+  }
+}
+
 /* ---------- Harga (/#harga) ---------- */
 
 /* Yang harus berhenti tepat di bawah navbar adalah judul harga, bukan tepi atas section.

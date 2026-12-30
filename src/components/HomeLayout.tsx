@@ -202,12 +202,14 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
         </div>
       </div>
 
+      {/* Panah samping. Di bawah lebar 79rem, ruang di samping isi hanya 2,5rem: panah 2rem,
+          0,25rem dari tepi, supaya tidak menimpa teks, tombol, atau kartu. */}
       {activePanel > 0 && (
         <button
           type="button"
           onClick={goToPrev}
           aria-label="Layar sebelumnya"
-          className="fixed left-2 top-1/2 z-40 hidden -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink md:grid md:size-10"
+          className="fixed left-1 top-1/2 z-40 hidden -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink md:grid md:size-8 min-[79rem]:left-2 min-[79rem]:size-10"
         >
           <ChevronLeft aria-hidden className="size-5" />
         </button>
@@ -217,7 +219,7 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
           type="button"
           onClick={goToNext}
           aria-label="Layar berikutnya"
-          className="fixed right-2 top-1/2 z-40 hidden -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink md:grid md:size-10"
+          className="fixed right-1 top-1/2 z-40 hidden -translate-y-1/2 place-items-center rounded-full border border-line bg-canvas/80 text-muted backdrop-blur-sm transition-colors hover:text-ink md:grid md:size-8 min-[79rem]:right-2 min-[79rem]:size-10"
         >
           <ChevronRight aria-hidden className="size-5" />
         </button>
