@@ -195,6 +195,17 @@
 
 /* ---------- Harga (/#harga) ---------- */
 
+/* Latar kartu paket dan latar biru tipis paket Rekomendasi. */
+#harga {
+  --plan-bg: var(--color-surface);
+  --plan-recommended-bg: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
+}
+
+html.light #harga {
+  --plan-bg: #ffffff;
+  --plan-recommended-bg: color-mix(in srgb, var(--color-accent) 5%, #ffffff);
+}
+
 /* Yang harus berhenti tepat di bawah navbar adalah judul harga, bukan tepi atas section.
    scroll-margin negatif melewati padding atas section (py-16 = 4rem, md:py-20 = 5rem), sehingga
    judul berhenti 1,25rem (HP) atau 1,5rem (desktop) di bawah navbar. Ubah angka ini bila
@@ -214,8 +225,10 @@
     scroll-margin-top: calc(4rem + 1.5rem - 5rem - 5rem);
   }
 
+  /* Mode Geser desktop: layar terpotong bilah penanda 3rem, jadi judul berhenti 0,75rem di bawah
+     navbar supaya bagian harga sampai keterangan di bawah paket muat satu layar di 1265x630. */
   .home-panels.slide #harga {
-    scroll-margin-top: calc(1.5rem - 5rem);
+    scroll-margin-top: calc(0.75rem - 5rem);
   }
 }
 

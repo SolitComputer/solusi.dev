@@ -3,15 +3,11 @@ import { CONTACT } from "@/lib/constants";
 export type PricingPlan = {
   name: string;
   description: string;
+  /** Contoh alamat web, hanya tampilan (bukan link). Bagian sebelum titik pertama ditulis tebal. */
+  exampleAddress: string;
   price: string;
-  /** Isi paket. Kosong sampai data jumlah halaman, hosting, dan perpanjangan tersedia. */
   features: string[];
   recommended?: boolean;
-};
-
-export type PricingAddOn = {
-  name: string;
-  price: string;
 };
 
 export const PRICING_NOTE = "Harga bisa bertambah kalau ada fitur tambahan. Kami beri tahu dulu sebelum mulai.";
@@ -19,29 +15,48 @@ export const PRICING_NOTE = "Harga bisa bertambah kalau ada fitur tambahan. Kami
 export const plans: PricingPlan[] = [
   {
     name: "Website Saja",
-    description: "Untuk Anda yang sudah punya domain sendiri.",
+    description: "Anda sudah punya domain sendiri.",
+    exampleAddress: "domain-anda.com",
     price: "Rp450 ribu",
-    features: [],
+    features: ["Dipasang ke domain Anda", "Nyaman dibuka di HP", "Tombol chat WhatsApp"],
   },
   {
     name: "Website + Subdomain",
-    description: "Sudah dapat alamat web, tanpa perlu beli domain.",
+    description: "Alamat web langsung dari kami.",
+    exampleAddress: "namausaha.solusi.dev",
     price: "Rp700 ribu",
-    features: [],
+    features: ["Subdomain kami siapkan", "Nyaman dibuka di HP", "Tombol chat WhatsApp"],
   },
   {
-    name: "Website + Domain Sendiri",
-    description: "Pakai nama usaha Anda sendiri, .com atau .id.",
+    name: "Website + Domain",
+    description: "Alamat web atas nama usaha Anda.",
+    exampleAddress: "namausaha.com",
     price: "Rp1,2 juta",
     recommended: true,
-    features: [],
+    features: ["Domain .com atau .id kami daftarkan", "Nyaman dibuka di HP", "Tombol chat WhatsApp"],
   },
 ];
 
-/** Tambahan yang tampil di bawah paket. */
-export const addOns: PricingAddOn[] = [{ name: "Database", price: "Rp300 ribu" }];
+/** Keterangan di bawah paket. */
+export const databaseAddOn = {
+  title: "Tambah database",
+  price: "Rp300 ribu",
+  description: "Untuk menyimpan data, misalnya pesanan atau daftar produk.",
+};
 
-export function getWhatsAppUrl(planName: string): string {
-  const message = `Halo solusi.dev, saya ingin tanya tentang paket ${planName}.`;
+export const customQuote = {
+  title: "Butuh toko online atau sistem?",
+  description: "Harganya menyesuaikan kebutuhan.",
+  linkLabel: "Tanya harga",
+  message: "Halo solusi.dev, saya ingin tanya harga untuk toko online atau sistem.",
+};
+
+function whatsAppUrl(message: string): string {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+export function getWhatsAppUrl(planName: string): string {
+  return whatsAppUrl(`Halo solusi.dev, saya ingin tanya tentang paket ${planName}.`);
+}
+
+export const CUSTOM_QUOTE_URL = whatsAppUrl(customQuote.message);
