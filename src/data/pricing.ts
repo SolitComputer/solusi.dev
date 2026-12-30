@@ -3,48 +3,43 @@ import { CONTACT } from "@/lib/constants";
 export type PricingPlan = {
   name: string;
   description: string;
-  priceFrom: string;
-  priceTo: string;
+  price: string;
+  /** Isi paket. Kosong sampai data jumlah halaman, hosting, dan perpanjangan tersedia. */
   features: string[];
   recommended?: boolean;
 };
 
+export type PricingAddOn = {
+  name: string;
+  price: string;
+};
+
+export const PRICING_NOTE = "Harga bisa bertambah kalau ada fitur tambahan. Kami beri tahu dulu sebelum mulai.";
+
 export const plans: PricingPlan[] = [
   {
-    name: "Landing Page",
-    description: "Satu halaman untuk promosi produk, jasa, atau acara.",
-    priceFrom: "Rp1,5 juta",
-    priceTo: "Rp5 juta",
-    features: [
-      "1 halaman promosi",
-      "Nyaman dibuka di HP",
-      "Tombol chat WhatsApp",
-    ],
+    name: "Website Saja",
+    description: "Untuk Anda yang sudah punya domain sendiri.",
+    price: "Rp450 ribu",
+    features: [],
   },
   {
-    name: "Company Profile",
-    description: "Website lengkap untuk memperkenalkan usaha Anda.",
-    priceFrom: "Rp3 juta",
-    priceTo: "Rp10 juta",
+    name: "Website + Subdomain",
+    description: "Sudah dapat alamat web, tanpa perlu beli domain.",
+    price: "Rp700 ribu",
+    features: [],
+  },
+  {
+    name: "Website + Domain Sendiri",
+    description: "Pakai nama usaha Anda sendiri, .com atau .id.",
+    price: "Rp1,2 juta",
     recommended: true,
-    features: [
-      "Halaman profil, layanan, dan kontak",
-      "Galeri foto atau contoh pekerjaan",
-      "Formulir pesan dari pengunjung",
-    ],
-  },
-  {
-    name: "Aplikasi Web",
-    description: "Sistem khusus untuk mengelola pekerjaan sehari-hari.",
-    priceFrom: "Rp10 juta",
-    priceTo: "Rp40 juta",
-    features: [
-      "Login untuk admin dan karyawan",
-      "Kelola data, stok, dan laporan",
-      "Fitur dibuat sesuai kebutuhan",
-    ],
+    features: [],
   },
 ];
+
+/** Tambahan yang tampil di bawah paket. */
+export const addOns: PricingAddOn[] = [{ name: "Database", price: "Rp300 ribu" }];
 
 export function getWhatsAppUrl(planName: string): string {
   const message = `Halo solusi.dev, saya ingin tanya tentang paket ${planName}.`;
