@@ -9,7 +9,9 @@ import {
   PANEL_COUNT,
   PANEL_LABELS,
   HASH_TO_PANEL,
+  PRICING_HASH,
   navigateToPanel,
+  restoreHomeScroll,
 } from "@/lib/view-mode";
 
 type HomeLayoutProps = {
@@ -73,6 +75,8 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
     const onClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='/#']");
       if (!anchor) return;
+      // Tombol hero punya aturan sendiri (goToHomeSection), termasuk menambah riwayat.
+      if (anchor.closest("[data-hero-actions]")) return;
       const href = anchor.getAttribute("href");
       if (!href) return;
       const hash = href.replace("/#", "");
@@ -88,25 +92,32 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
   }, []);
 
   useEffect(() => {
-    const scrollToHash = () => {
+    // Alamat dibuka langsung, atau tombol back/forward browser.
+    const scrollToHash = (fromHistory: boolean) => {
+      const container = containerRef.current;
+      if (!container || window.location.pathname !== "/") return;
       const hash = window.location.hash.replace("#", "");
-      const panelIndex = HASH_TO_PANEL[hash];
-      if (panelIndex != null) {
-        const container = containerRef.current;
-        if (container) {
-          container.scrollTo({ left: panelIndex * container.clientWidth, behavior: "instant" });
-          setActivePanel(panelIndex);
-        }
+      const isPricing = hash === PRICING_HASH;
+      // Tanpa hash (mis. kembali dari /#harga atau /#portfolio) berarti Beranda.
+      const panelIndex = isPricing ? 0 : HASH_TO_PANEL[hash || "home"];
+      if (panelIndex == null) return;
+      container.scrollTo({ left: panelIndex * container.clientWidth, behavior: "instant" });
+      setActivePanel(panelIndex);
+      if (isPricing) {
+        document.getElementById(PRICING_HASH)?.scrollIntoView({ behavior: "instant", block: "start" });
+      } else if (fromHistory && panelIndex === 0) {
+        restoreHomeScroll();
       }
     };
 
-    window.addEventListener("popstate", scrollToHash);
+    const onPopState = () => scrollToHash(true);
+    window.addEventListener("popstate", onPopState);
 
     if (window.location.hash) {
-      requestAnimationFrame(scrollToHash);
+      requestAnimationFrame(() => scrollToHash(false));
     }
 
-    return () => window.removeEventListener("popstate", scrollToHash);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   useEffect(() => {
@@ -180,12 +191,15 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
         ))}
       </div>
 
-      {/* Desktop: floating indicator + side arrows */}
-      <div
-        aria-live="polite"
-        className="pointer-events-none fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 rounded-full border border-line bg-canvas/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur-sm md:block"
-      >
-        {activePanel + 1} dari {PANEL_COUNT}
+      {/* Desktop: penanda di bilah bawah setinggi 3rem. Layar geser berhenti di atas bilah ini
+          (lihat .home-panels.slide di globals.css), jadi penanda tidak pernah menutupi isi. */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden h-12 items-center justify-center md:flex">
+        <div
+          aria-live="polite"
+          className="rounded-full border border-line bg-canvas px-3 py-0.5 text-sm font-medium text-muted"
+        >
+          {activePanel + 1} dari {PANEL_COUNT}
+        </div>
       </div>
 
       {activePanel > 0 && (

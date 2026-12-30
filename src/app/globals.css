@@ -151,9 +151,11 @@
   scrollbar-width: none;
 }
 
+/* Desktop: 3rem terbawah adalah bilah penanda "x dari 5" (HomeLayout), seperti bilah bawah di HP,
+   supaya penanda tidak menutupi tombol atau teks di layar mana pun. */
 @media (width >= 48rem) {
   .home-panels.slide {
-    height: calc(100dvh - 4rem);
+    height: calc(100dvh - 4rem - 3rem);
     margin-top: 4rem;
   }
 }
@@ -169,7 +171,7 @@
   scroll-snap-align: start;
 }
 
-/* Layanan: latar penuh sampai bawah jendela, dan ruang di kiri/kanan untuk tombol panah. */
+/* Layanan: latar penuh sampai bilah penanda, dan ruang di kiri/kanan untuk tombol panah. */
 @media (width >= 48rem) {
   .home-panels.slide #services {
     min-height: 100%;
@@ -179,6 +181,32 @@
      samping shell sudah cukup, jadi padding kembali 2,5rem dan isi sejajar navbar. */
   .home-panels.slide #services > .shell {
     padding-inline: max(2.5rem, calc(4rem - max(0px, (100vw - 82rem) / 2)));
+  }
+}
+
+/* ---------- Harga (/#harga) ---------- */
+
+/* Yang harus berhenti tepat di bawah navbar adalah judul harga, bukan tepi atas section.
+   scroll-margin negatif melewati padding atas section (py-16 = 4rem, md:py-20 = 5rem), sehingga
+   judul berhenti 1,25rem (HP) atau 1,5rem (desktop) di bawah navbar. Ubah angka ini bila
+   padding atas section harga diubah. */
+#harga {
+  /* Mode Scroll: navbar 3,5rem, dokumen punya scroll-padding-top 4,5rem. */
+  scroll-margin-top: calc(3.5rem + 1.25rem - 4.5rem - 4rem);
+}
+
+.home-panels.slide #harga {
+  /* Mode Geser: layar mulai tepat di bawah navbar dan tidak punya scroll-padding. */
+  scroll-margin-top: calc(1.25rem - 4rem);
+}
+
+@media (width >= 48rem) {
+  #harga {
+    scroll-margin-top: calc(4rem + 1.5rem - 5rem - 5rem);
+  }
+
+  .home-panels.slide #harga {
+    scroll-margin-top: calc(1.5rem - 5rem);
   }
 }
 

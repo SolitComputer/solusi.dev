@@ -79,17 +79,75 @@ export const PANEL_TO_HASH = ["home", "services", "portfolio", "about", "contact
 
 export const PANEL_LABELS = ["Beranda", "Layanan", "Portofolio", "Tentang", "Kontak"] as const;
 
+/** Bagian harga punya alamat sendiri (/#harga), tetapi berada di dalam layar Beranda. */
+export const PRICING_HASH = "harga";
+
 /* ---------- Navigation helpers ---------- */
 
-export function navigateToPanel(index: number) {
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}
+
+/**
+ * Riwayat: navbar dan panah mengganti alamat (replace). Tombol hero menambah satu langkah
+ * (push), supaya tombol back kembali ke posisi semula. Alamat yang sama tidak ditambah lagi.
+ */
+function updateHash(hash: string, push: boolean) {
+  if (push && window.location.hash !== `#${hash}`) {
+    window.history.pushState(null, "", `/#${hash}`);
+  } else {
+    window.history.replaceState(null, "", `/#${hash}`);
+  }
+}
+
+export function navigateToPanel(index: number, { push = false } = {}) {
   const container = document.getElementById("home-panels");
   if (!container) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   container.scrollTo({
     left: index * container.clientWidth,
-    behavior: reducedMotion ? "instant" : "smooth",
+    behavior: scrollBehavior(),
   });
-  window.history.replaceState(null, "", `/#${PANEL_TO_HASH[index]}`);
+  updateHash(PANEL_TO_HASH[index], push);
+}
+
+/* ---------- Tombol hero ---------- */
+
+/** Posisi gulir layar Beranda saat tombol hero diklik (Mode Geser), dipulihkan oleh tombol back. */
+let homeScrollBeforeHero: number | null = null;
+
+/** Mode Geser: tombol back kembali ke Beranda di posisi gulir sebelum tombol hero diklik. */
+export function restoreHomeScroll() {
+  const home = document.getElementById("home-panels")?.children[0];
+  if (home) home.scrollTop = homeScrollBeforeHero ?? 0;
+}
+
+/**
+ * Tombol hero menuju bagian di halaman ini, di kedua mode.
+ * Mode Scroll: halaman menggulir ke bagian itu.
+ * Mode Geser: bagian di dalam layar Beranda (harga) digulir di layar itu tanpa pindah layar;
+ * bagian yang punya layar sendiri (portofolio) pindah ke layarnya, mulai dari paling atas.
+ * Posisi berhenti diatur CSS (scroll-margin), sehingga sama dengan saat alamatnya dibuka langsung.
+ */
+export function goToHomeSection(hash: string) {
+  const container = document.getElementById("home-panels");
+  const isSlide = getModeSnapshot() === "slide" && container !== null;
+  const willPush = window.location.hash !== `#${hash}`;
+
+  if (isSlide && willPush) {
+    homeScrollBeforeHero = container.children[0]?.scrollTop ?? 0;
+  }
+
+  const panelIndex = HASH_TO_PANEL[hash];
+  if (isSlide && panelIndex != null) {
+    const panel = container.children[panelIndex];
+    if (panel) panel.scrollTop = 0;
+    navigateToPanel(panelIndex, { push: true });
+    return;
+  }
+
+  // Alamat diganti sebelum menggulir, supaya browser menyimpan posisi semula untuk tombol back.
+  updateHash(hash, true);
+  document.getElementById(hash)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
 export function toggleViewMode() {

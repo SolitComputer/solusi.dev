@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import { SITE } from "@/lib/constants";
-import ButtonLink from "./ButtonLink";
+import HeroActions from "./HeroActions";
 import HeroStage from "./HeroStage";
 
 const DESKTOP_SIZES = "(min-width: 82rem) 44rem, (min-width: 64rem) 55vw, 94vw";
@@ -104,12 +104,7 @@ export default function Hero() {
             Dari website yang menarik sampai sistem digital yang andal, kami membantu usaha Anda tampil
             profesional dan bekerja lebih efisien.
           </p>
-          <div className="mt-6 flex gap-3 lg:mt-7">
-            <ButtonLink href="/#contact">Mulai Project</ButtonLink>
-            <ButtonLink href="/#portfolio" variant="secondary">
-              Lihat Contoh Karya
-            </ButtonLink>
-          </div>
+          <HeroActions />
         </div>
 
         <HeroStage wireframe={<HeroWireframe />} finished={<HeroFinished />} />
