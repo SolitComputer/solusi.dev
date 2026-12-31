@@ -10,6 +10,7 @@ import {
   serviceOffers,
   SERVICES_HEADING,
   SERVICES_INTRO,
+  type PackagePrice,
   type ServiceOffer,
   type ServicePackage,
 } from "@/data/service-pricing";
@@ -18,11 +19,14 @@ import ServicePreview, { type ServicePreviewHandle } from "./ServicePreview";
 
 /*
  * Lebar 900px (56.25rem) ke atas: dua kolom, gambar di kiri dan daftar layanan di kanan.
- * Di bawahnya disusun ke bawah dan gambar disembunyikan. Di bawah 560px (35rem), dua pilihan
- * paket juga disusun ke bawah.
+ * Di bawahnya disusun ke bawah dan gambar disembunyikan. Di bawah 560px (35rem), kotak Hemat
+ * dan Custom juga disusun ke bawah.
+ *
+ * Jarak baris layanan (--service-row-py) dan jarak ke keterangan di bawah daftar
+ * (--service-notes-gap) diatur di globals.css, supaya Mode Geser di layar pendek bisa merapatkannya.
  */
 
-/** Tombol WhatsApp di kartu paket dan kartu Tanya Harga. */
+/** Tombol WhatsApp di kotak paket dan kotak Tanya Harga. */
 const actionClass =
   "flex h-12 items-center justify-center rounded-lg border border-line-strong bg-(--service-card-bg) font-semibold transition-[background-color,border-color,transform] duration-200 hover:border-line-hover hover:bg-overlay-soft active:scale-[0.98] min-[56.25rem]:h-11";
 
@@ -47,7 +51,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-surface py-16 md:py-20 min-[56.25rem]:pt-7 min-[56.25rem]:pb-10"
+      className="bg-surface pt-15 pb-16 md:py-20 min-[56.25rem]:pt-6 min-[56.25rem]:pb-10"
     >
       <div className="shell">
         <div className="grid gap-y-6 min-[56.25rem]:grid-cols-[minmax(0,443fr)_minmax(0,638fr)] min-[56.25rem]:gap-x-8 min-[75rem]:gap-x-14">
@@ -56,13 +60,15 @@ export default function Services() {
               <h2 id="services-heading" className="display display-section lg:text-[2.375rem]">
                 {SERVICES_HEADING}
               </h2>
-              <p className="lead mt-3.5 max-w-[28rem] min-[56.25rem]:mt-4.5">{SERVICES_INTRO}</p>
+              <p className="lead mt-3.5 max-w-[28rem] min-[56.25rem]:mt-4">{SERVICES_INTRO}</p>
             </Reveal>
 
             <ServicePreview ref={previewRef} className="mt-5 hidden min-[56.25rem]:block" />
           </div>
 
-          <ul className="border-b border-line-strong">
+          {/* self-start: garis bawah daftar tetap tepat di bawah layanan terakhir, tidak ikut turun
+              ke bawah gambar saat daftar lebih pendek. */}
+          <ul className="self-start border-b border-line-strong">
             {serviceOffers.map((service, index) => (
               <ServiceItem
                 key={service.id}
@@ -74,7 +80,7 @@ export default function Services() {
           </ul>
         </div>
 
-        <div className="service-notes mt-6 flex flex-col gap-3 leading-6 min-[56.25rem]:mt-5 min-[56.25rem]:flex-row min-[56.25rem]:flex-wrap min-[56.25rem]:items-baseline min-[56.25rem]:justify-between min-[56.25rem]:gap-x-10 min-[56.25rem]:gap-y-1">
+        <div className="mt-6 flex flex-col gap-3 leading-[1.6] min-[56.25rem]:mt-(--service-notes-gap) min-[56.25rem]:flex-row min-[56.25rem]:flex-wrap min-[56.25rem]:items-baseline min-[56.25rem]:justify-between min-[56.25rem]:gap-x-10 min-[56.25rem]:gap-y-1 min-[56.25rem]:leading-6">
           {priceNotes.map((note) => (
             <p key={note.label}>
               <span className="font-semibold">{note.label}</span> {note.text}
@@ -107,7 +113,7 @@ function ServiceItem({ service, isOpen, onToggle }: ServiceItemProps) {
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={onToggle}
-          className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 py-3 text-left min-[56.25rem]:gap-x-4.5 min-[56.25rem]:py-3.25"
+          className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 py-3 text-left min-[56.25rem]:gap-x-4.5 min-[56.25rem]:py-(--service-row-py)"
         >
           <Icon
             aria-hidden
@@ -120,7 +126,7 @@ function ServiceItem({ service, isOpen, onToggle }: ServiceItemProps) {
             <span className="text-[1.1875rem] leading-7 font-semibold tracking-[-0.02em] font-stretch-[110%]">
               {service.title}
             </span>
-            <span className="mt-0.5 leading-6 text-muted min-[56.25rem]:mt-0 min-[56.25rem]:font-medium min-[56.25rem]:whitespace-nowrap min-[56.25rem]:text-ink">
+            <span className="mt-px leading-6 text-muted min-[56.25rem]:mt-0 min-[56.25rem]:font-medium min-[56.25rem]:whitespace-nowrap min-[56.25rem]:text-ink">
               {service.priceLabel}
             </span>
           </span>
@@ -161,18 +167,22 @@ function ServiceItem({ service, isOpen, onToggle }: ServiceItemProps) {
 
 function PackageList({ service, packages }: { service: ServiceOffer; packages: ServicePackage[] }) {
   return (
-    <ul className="mt-3.25 grid gap-3 min-[35rem]:grid-cols-2">
+    <ul className="mt-2.5 grid gap-3 min-[35rem]:grid-cols-2 min-[56.25rem]:mt-3.25">
       {packages.map((servicePackage) => (
-        <li key={servicePackage.name} className={`flex flex-col px-4 pt-3.75 pb-4 ${cardClass}`}>
+        <li key={servicePackage.name} className={`flex flex-col px-4 pt-3 pb-3.5 ${cardClass}`}>
           <h4 className="leading-6 font-semibold">{servicePackage.name}</h4>
-          <p className="text-[1.75rem] leading-[2.125rem] font-semibold tracking-[-0.03em]">{servicePackage.price}</p>
-          <p className="flex-1 leading-6 text-muted">{servicePackage.note}</p>
+          <PackagePrices prices={servicePackage.prices} />
+          <ul className="mt-0.5 flex-1 leading-6 text-muted">
+            {servicePackage.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
           <a
             href={getPackageWhatsAppUrl(service, servicePackage)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${SERVICE_ACTIONS.package}: ${service.title}, ${servicePackage.name}`}
-            className={`mt-3 ${actionClass}`}
+            aria-label={`${SERVICE_ACTIONS.package}: ${service.title} paket ${servicePackage.name}`}
+            className={`mt-2.5 ${actionClass}`}
           >
             {SERVICE_ACTIONS.package}
           </a>
@@ -182,18 +192,43 @@ function PackageList({ service, packages }: { service: ServiceOffer; packages: S
   );
 }
 
+/** Satu harga besar (Landing Page), atau harga per jumlah halaman dengan garis di antaranya. */
+function PackagePrices({ prices }: { prices: PackagePrice[] }) {
+  if (prices.every((price) => !price.label)) {
+    return (
+      <p className="text-[1.75rem] leading-[2.125rem] font-semibold tracking-[-0.03em]">
+        {prices.map((price) => price.amount).join(" / ")}
+      </p>
+    );
+  }
+
+  return (
+    <dl className="divide-y divide-line-strong">
+      {prices.map((price) => (
+        // Kotak sempit (lebar 900-1024px): harga turun ke baris berikutnya, tetap rata kanan (ml-auto).
+        <div key={price.label} className="flex flex-wrap items-baseline justify-between gap-x-3 py-1">
+          <dt className="leading-6">{price.label}</dt>
+          <dd className="ml-auto text-[1.375rem] leading-[1.625rem] font-semibold tracking-[-0.03em]">
+            {price.amount}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function QuoteCard({ service, note }: { service: ServiceOffer; note: string }) {
   return (
     <div
-      className={`mt-3.25 flex flex-col gap-4 p-4 min-[35rem]:flex-row min-[35rem]:items-center min-[35rem]:justify-between min-[35rem]:gap-x-6 min-[35rem]:py-3.5 ${cardClass}`}
+      className={`mt-2.5 flex flex-col gap-5 px-4 py-3.5 min-[35rem]:flex-row min-[35rem]:items-center min-[35rem]:justify-between min-[35rem]:gap-x-6 min-[56.25rem]:mt-3.25 ${cardClass}`}
     >
-      <p className="min-w-0 leading-[1.6] min-[35rem]:leading-6">{note}</p>
+      <p className="min-w-0 leading-6">{note}</p>
       <a
         href={getQuoteWhatsAppUrl(service)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${SERVICE_ACTIONS.quote}: ${service.title}`}
-        className={`shrink-0 px-6 ${actionClass}`}
+        className={`shrink-0 px-5 ${actionClass}`}
       >
         {SERVICE_ACTIONS.quote}
       </a>

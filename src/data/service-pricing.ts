@@ -8,16 +8,23 @@ export const SERVICES_HEADING = "Layanan dan Harga.";
 export const SERVICES_INTRO = "Pilih yang paling mirip dengan kebutuhan Anda, lalu lihat harganya.";
 
 export const SERVICE_ACTIONS = {
-  /** Tombol di setiap pilihan paket. */
+  /** Tombol di setiap paket. */
   package: "Tanya Paket Ini",
   /** Tombol untuk layanan yang harganya ditanyakan dulu. */
   quote: "Tanya Harga",
 };
 
+export type PackagePrice = {
+  /** Mis. "3 halaman". Tanpa label, harga tampil besar di bawah nama paket. */
+  label?: string;
+  amount: string;
+};
+
 export type ServicePackage = {
   name: string;
-  price: string;
-  note: string;
+  prices: PackagePrice[];
+  /** Keterangan paket, satu baris per item. */
+  details: string[];
 };
 
 type ServiceBase = {
@@ -33,34 +40,56 @@ type ServiceBase = {
   imageAlt: string;
 };
 
-/** Layanan dengan pilihan paket berharga pasti, atau layanan yang harganya ditanyakan dulu. */
+/** Layanan dengan paket berharga pasti, atau layanan yang harganya ditanyakan dulu. */
 export type ServiceOffer = ServiceBase & ({ packages: ServicePackage[] } | { quoteNote: string });
 
 export const serviceOffers: ServiceOffer[] = [
   {
     id: "landing-page",
     title: "Landing Page",
-    priceLabel: "Mulai Rp450 ribu",
+    priceLabel: "Mulai Rp550 ribu",
     description: "Satu halaman untuk mempromosikan produk, jasa, atau acara Anda.",
     icon: PanelsTopLeft,
     image: "landing-page",
     imageAlt: "Contoh tampilan landing page promosi di laptop dan HP",
     packages: [
-      { name: "1 halaman + file ZIP", price: "Rp450 ribu", note: "Belum dipasang ke internet." },
-      { name: "1 halaman + subdomain", price: "Rp550 ribu", note: "Langsung online." },
+      {
+        name: "Hemat",
+        prices: [{ amount: "Rp550 ribu" }],
+        details: ["Pilih dari template kami", "Subdomain, online 1 tahun", "1x revisi"],
+      },
+      {
+        name: "Custom",
+        prices: [{ amount: "Rp1,5 juta" }],
+        details: ["Desain dibuat dari nol", "Domain .com, online 1 tahun", "3x revisi"],
+      },
     ],
   },
   {
     id: "company-profile",
     title: "Website Profil Usaha",
-    priceLabel: "Mulai Rp700 ribu",
+    priceLabel: "Mulai Rp750 ribu",
     description: "Memperkenalkan usaha Anda. Cocok untuk CV, PT, atau klinik.",
     icon: Building2,
     image: "profil-perusahaan",
     imageAlt: "Contoh tampilan website profil usaha di laptop dan HP",
     packages: [
-      { name: "Sampai 3 halaman", price: "Rp700 ribu", note: "Subdomain, online 1 tahun." },
-      { name: "Sampai 5 halaman", price: "Rp1,2 juta", note: ".com atau .id, online 1 tahun." },
+      {
+        name: "Hemat",
+        prices: [
+          { label: "3 halaman", amount: "Rp750 ribu" },
+          { label: "5 halaman", amount: "Rp950 ribu" },
+        ],
+        details: ["Template, subdomain, 1x revisi"],
+      },
+      {
+        name: "Custom",
+        prices: [
+          { label: "3 halaman", amount: "Rp1,9 juta" },
+          { label: "5 halaman", amount: "Rp2,3 juta" },
+        ],
+        details: ["Desain baru, .com, 3x revisi"],
+      },
     ],
   },
   {
@@ -87,19 +116,17 @@ export const serviceOffers: ServiceOffer[] = [
 
 /** Keterangan di bawah daftar layanan. */
 export const priceNotes = [
-  { label: "Tambahan:", text: "halaman Rp150 ribu, database Rp300 ribu." },
-  { label: "Perpanjangan per tahun:", text: "subdomain Rp300 ribu, domain Rp500 ribu." },
+  { label: "Tambah halaman:", text: "Hemat Rp100 ribu, Custom Rp200 ribu." },
+  { label: "Perpanjangan per tahun:", text: "Hemat Rp250 ribu, Custom Rp500 ribu." },
 ];
 
 function whatsAppUrl(message: string): string {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Contoh pesan: "Halo solusi.dev, saya ingin tanya tentang Landing Page, paket 1 halaman + file ZIP (Rp450 ribu)." */
+/** Contoh pesan: "Halo solusi.dev, saya ingin tanya Landing Page paket Hemat." */
 export function getPackageWhatsAppUrl(service: ServiceOffer, servicePackage: ServicePackage): string {
-  return whatsAppUrl(
-    `Halo solusi.dev, saya ingin tanya tentang ${service.title}, paket ${servicePackage.name} (${servicePackage.price}).`,
-  );
+  return whatsAppUrl(`Halo solusi.dev, saya ingin tanya ${service.title} paket ${servicePackage.name}.`);
 }
 
 /** Contoh pesan: "Halo solusi.dev, saya ingin tanya harga Toko Online." */

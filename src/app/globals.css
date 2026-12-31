@@ -186,9 +186,13 @@
 
 /* ---------- Layanan dan Harga (#services) ---------- */
 
-/* Latar kartu paket dan tombolnya: sama dengan latar bagian di tema gelap, putih di tema terang. */
 #services {
+  /* Latar kotak paket dan tombolnya: sama dengan latar bagian di tema gelap, putih di tema terang. */
   --service-card-bg: var(--color-surface);
+  /* Mulai 900px: jarak atas-bawah judul tiap baris layanan, dan jarak daftar ke keterangan di
+     bawahnya. Dipakai Services.tsx. */
+  --service-row-py: 0.6875rem;
+  --service-notes-gap: 1.125rem;
 }
 
 html.light #services {
@@ -196,30 +200,29 @@ html.light #services {
 }
 
 /* Mulai 900px, judul sampai keterangan di bawah daftar muat satu layar di 1265x630, layanan mana
-   pun yang terbuka. Tinggi isi saat Landing Page atau Website Profil Usaha terbuka ±491px. */
+   pun yang terbuka. Isi tertinggi (Landing Page terbuka) ±516px. */
 @media (width >= 56.25rem) {
   /* Mode Scroll: bagian berhenti tepat di bawah navbar (4rem), bukan 5rem dari atas
-     (scroll-padding-top), sehingga judul 1,75rem di bawah navbar seperti di referensi. */
+     (scroll-padding-top), sehingga judul 1,5rem di bawah navbar seperti di referensi. */
   #services {
     scroll-margin-top: calc(4rem - 5rem);
   }
 
   /* Mode Geser: layar terpotong bilah penanda 3rem, jadi jarak bawah dibuat kecil. */
   .home-panels.slide #services {
-    padding-top: 1.75rem;
+    padding-top: 1.5rem;
     padding-bottom: 0.5rem;
   }
 }
 
-/* Mode Geser di layar pendek (mis. 1265x630: tinggi layar geser 518px): jarak atas dan jarak ke
-   keterangan dirapatkan supaya isi tetap muat tanpa gulir. */
+/* Mode Geser di layar pendek (mis. 1265x630: tinggi layar geser hanya 518px): jarak atas, jarak
+   baris layanan, dan jarak ke keterangan dirapatkan (isi tertinggi jadi ±494px) supaya tetap muat
+   tanpa gulir. */
 @media (width >= 56.25rem) and (height < 41rem) {
   .home-panels.slide #services {
-    padding-top: 1rem;
-  }
-
-  .home-panels.slide #services .service-notes {
-    margin-top: 1rem;
+    --service-row-py: 0.5625rem;
+    --service-notes-gap: 0.75rem;
+    padding-top: 0.75rem;
   }
 }
 
