@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { serviceOffers } from "@/data/service-pricing";
+import { services } from "@/data/service-pricing";
 import { CONTACT, EMAIL_URL, NAV_LINKS, SITE, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/constants";
 import Logo from "./Logo";
 
@@ -64,10 +64,10 @@ export default async function Footer() {
 
             <div className="hidden md:block">
               <FooterColumn title="Layanan">
-                {serviceOffers.map((service) => (
-                  <li key={service.id}>
+                {services.map((service) => (
+                  <li key={service.slug}>
                     <Link href="/#services" className={linkClass}>
-                      {service.title}
+                      {service.name}
                     </Link>
                   </li>
                 ))}

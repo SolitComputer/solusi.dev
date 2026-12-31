@@ -3,7 +3,7 @@
 import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { serviceOffers } from "@/data/service-pricing";
+import { services } from "@/data/service-pricing";
 import CompareStage, { type CompareStageHandle } from "./CompareStage";
 
 /** Saat layanan berganti: sketsa tampil sebentar, lalu garis bergerak dari kanan ke posisi diam (detik). */
@@ -15,7 +15,7 @@ const REST = 28;
 const EDGE = 24;
 
 export type ServicePreviewHandle = {
-  /** Tampilkan gambar layanan ke-`index` (urutan di serviceOffers). */
+  /** Tampilkan gambar layanan ke-`index` (urutan di services). */
   select: (index: number) => void;
 };
 
@@ -28,7 +28,7 @@ type Layers = { sketch: (HTMLDivElement | null)[]; final: (HTMLDivElement | null
 
 /**
  * Panel gambar di bagian Layanan dan Harga. Tampil layanan pertama saat dimuat, lalu hanya berganti
- * lewat select(), yaitu saat pengunjung membuka layanan lain. Garisnya bisa digeser kapan saja.
+ * lewat select(), yaitu saat pengunjung memilih layanan lain. Garisnya bisa digeser kapan saja.
  */
 export default function ServicePreview({ ref, className = "" }: ServicePreviewProps) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -95,10 +95,10 @@ export default function ServicePreview({ ref, className = "" }: ServicePreviewPr
    */
   const layer = (kind: keyof Layers) => (
     <div className="absolute inset-[3.5%]">
-      {serviceOffers.map((service, index) =>
+      {services.map((service, index) =>
         index === 0 || nearby ? (
           <div
-            key={service.id}
+            key={service.slug}
             ref={(element) => {
               layersRef.current[kind][index] = element;
             }}
@@ -183,7 +183,7 @@ class Director {
   ) {}
 
   select(index: number) {
-    // Layanan yang sama dibuka lagi: gambar dan garis dibiarkan seperti sebelumnya.
+    // Layanan yang sama dipilih lagi: gambar dan garis dibiarkan seperti sebelumnya.
     if (index === this.requested) return;
     void this.present(index, !this.reduceMotion);
   }

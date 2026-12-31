@@ -7,11 +7,11 @@ import { WHATSAPP_URL } from "@/lib/constants";
 import { useViewMode } from "@/lib/view-mode";
 
 /**
- * Bagian yang sudah punya tombol WhatsApp sendiri: Layanan (tombol di tiap paket), Kontak, dan
- * footer. Selama salah satunya ada di layar di sekitar tombol ini, tombol disembunyikan supaya tidak
- * menutupi tombol-tombol di sana.
+ * Bagian yang sudah punya tombol WhatsApp sendiri: Layanan (tombol di tiap paket), Kontak, footer,
+ * dan bagian bertanda data-hide-chat (tabel paket di halaman /layanan/[slug]). Selama salah satunya
+ * ada di layar di sekitar tombol ini, tombol disembunyikan supaya tidak menutupi tombol-tombol di sana.
  */
-const HIDE_OVER = "#services, #contact, footer";
+const HIDE_OVER = "#services, #contact, footer, [data-hide-chat]";
 
 /** Jarak (px) di atas tombol yang ikut diperiksa. */
 const CLEARANCE = 16;

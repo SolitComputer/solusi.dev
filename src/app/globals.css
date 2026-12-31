@@ -184,26 +184,39 @@
   }
 }
 
+/* ---------- Kotak dan tabel harga (halaman utama dan /layanan/[slug]) ---------- */
+
+:root {
+  /* Latar kotak dan tombol pilihan: sama dengan latar bagian Layanan di tema gelap, putih di tema terang. */
+  --service-card-bg: var(--color-surface);
+  /* Latar kolom Custom: biru sangat tipis. */
+  --service-tint: color-mix(in oklab, var(--color-accent) 10%, transparent);
+}
+
+html.light {
+  --service-card-bg: #ffffff;
+  --service-tint: color-mix(in oklab, var(--color-accent) 6%, transparent);
+}
+
 /* ---------- Layanan dan Harga (#services) ---------- */
 
 #services {
-  /* Latar kotak paket dan tombolnya: sama dengan latar bagian di tema gelap, putih di tema terang. */
-  --service-card-bg: var(--color-surface);
-  /* Mulai 900px: jarak atas-bawah judul tiap baris layanan, dan jarak daftar ke keterangan di
-     bawahnya. Dipakai Services.tsx. */
-  --service-row-py: 0.6875rem;
-  --service-notes-gap: 1.125rem;
+  /* Mulai 1024px: jarak judul ke tombol pilihan, dan jarak tombol ke kotak serta kotak ke keterangan
+     di bawahnya (Services.tsx), lalu jarak atas-bawah tombol pilihan, kepala tabel, baris tabel, dan
+     baris tombol WhatsApp (CompareTable.tsx). */
+  --services-gap: 1rem;
+  --services-gap-sm: 0.75rem;
+  --services-tab-py: 0.625rem;
+  --services-head-py: 0.625rem;
+  --services-row-py: 0.375rem;
+  --services-action-py: 0.625rem;
 }
 
-html.light #services {
-  --service-card-bg: #ffffff;
-}
-
-/* Mulai 900px, judul sampai keterangan di bawah daftar muat satu layar di 1265x630, layanan mana
-   pun yang terbuka. Isi tertinggi (Landing Page terbuka) ±516px. */
-@media (width >= 56.25rem) {
+/* Mulai 1024px, judul sampai keterangan di bawah kotak muat satu layar di 1265x630, layanan mana pun
+   yang dipilih. Isi keempat layanan ditumpuk di kotak yang sama, jadi tingginya tidak berubah. */
+@media (width >= 64rem) {
   /* Mode Scroll: bagian berhenti tepat di bawah navbar (4rem), bukan 5rem dari atas
-     (scroll-padding-top), sehingga judul 1,5rem di bawah navbar seperti di referensi. */
+     (scroll-padding-top), sehingga judul 1,5rem di bawah navbar. */
   #services {
     scroll-margin-top: calc(4rem - 5rem);
   }
@@ -215,14 +228,16 @@ html.light #services {
   }
 }
 
-/* Mode Geser di layar pendek (mis. 1265x630: tinggi layar geser hanya 518px): jarak atas, jarak
-   baris layanan, dan jarak ke keterangan dirapatkan (isi tertinggi jadi ±494px) supaya tetap muat
-   tanpa gulir. */
-@media (width >= 56.25rem) and (height < 41rem) {
+/* Mode Geser di layar pendek (mis. 1265x630: tinggi layar geser hanya 518px): jarak atas dan jarak
+   antarbagian dirapatkan supaya tetap muat tanpa gulir. */
+@media (width >= 64rem) and (height < 41rem) {
   .home-panels.slide #services {
-    --service-row-py: 0.5625rem;
-    --service-notes-gap: 0.75rem;
+    --services-gap: 0.75rem;
+    --services-gap-sm: 0.625rem;
+    --services-tab-py: 0.5rem;
+    --services-head-py: 0.5rem;
+    --services-row-py: 0.25rem;
+    --services-action-py: 0.5rem;
     padding-top: 0.75rem;
   }
 }
-
