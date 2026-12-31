@@ -3,7 +3,7 @@
 import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { services } from "@/data/services";
+import { serviceOffers } from "@/data/service-pricing";
 import CompareStage, { type CompareStageHandle } from "./CompareStage";
 
 /** Saat layanan berganti: sketsa tampil sebentar, lalu garis bergerak dari kanan ke posisi diam (detik). */
@@ -13,69 +13,50 @@ const MOVE = 1;
 const START = 100;
 const REST = 28;
 const EDGE = 24;
-/** Jatah waktu tiap layanan saat putaran otomatis (ms). */
-const AUTOPLAY_STEP = 2600;
-
-/** Kelima layanan satu kali, lalu kembali ke layanan pertama dan berhenti di sana. */
-const AUTOPLAY_ORDER = [...services.map((_, index) => index), 0];
-
-/** Bagian panel yang harus terlihat sebelum putaran otomatis dimulai. */
-const START_RATIO = 0.6;
-
-/** Putaran otomatis cukup sekali per kunjungan, juga setelah pindah Mode Scroll/Geser. */
-let autoplayUsed = false;
 
 export type ServicePreviewHandle = {
-  /** Tampilkan layanan pilihan pengunjung dan hentikan putaran otomatis. */
+  /** Tampilkan gambar layanan ke-`index` (urutan di serviceOffers). */
   select: (index: number) => void;
 };
 
 type ServicePreviewProps = {
   ref?: Ref<ServicePreviewHandle>;
-  /** Dipanggil setiap putaran otomatis pindah layanan, untuk menandai daftar. */
-  onAutoplayStep: (index: number) => void;
   className?: string;
 };
 
 type Layers = { sketch: (HTMLDivElement | null)[]; final: (HTMLDivElement | null)[] };
 
-export default function ServicePreview({ ref, onAutoplayStep, className = "" }: ServicePreviewProps) {
+/**
+ * Panel gambar di bagian Layanan dan Harga. Tampil layanan pertama saat dimuat, lalu hanya berganti
+ * lewat select(), yaitu saat pengunjung membuka layanan lain. Garisnya bisa digeser kapan saja.
+ */
+export default function ServicePreview({ ref, className = "" }: ServicePreviewProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<CompareStageHandle>(null);
   const layersRef = useRef<Layers>({ sketch: [], final: [] });
   const directorRef = useRef<Director | null>(null);
-  const onStepRef = useRef(onAutoplayStep);
   const [nearby, setNearby] = useState(false);
   const reduceMotion = useReducedMotion() ?? false;
 
   useImperativeHandle(ref, () => ({ select: (index) => directorRef.current?.select(index) }), []);
 
   useEffect(() => {
-    onStepRef.current = onAutoplayStep;
-  }, [onAutoplayStep]);
-
-  useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
 
-    const director = new Director(layersRef.current, stageRef, (index) => onStepRef.current(index));
+    const director = new Director(layersRef.current, stageRef);
     directorRef.current = director;
 
     let inView = false;
     const updateLive = () => director.setLive(inView && document.visibilityState === "visible");
 
-    const viewObserver = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.intersectionRatio > 0;
-        updateLive();
-        if (entry.intersectionRatio >= START_RATIO && document.visibilityState === "visible") {
-          director.startAutoplay();
-        }
-      },
-      { threshold: [0, START_RATIO] },
-    );
+    // Gerakan garis berhenti sementara saat panel tidak terlihat.
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateLive();
+    });
 
-    // Layanan 2-5 baru dipasang (dan diunduh) saat panel mendekati layar. Panel yang
+    // Layanan 2-4 baru dipasang (dan diunduh) saat panel mendekati layar. Panel yang
     // disembunyikan di layar kecil tidak pernah berpotongan, jadi gambarnya tidak diunduh.
     const nearObserver = new IntersectionObserver(
       ([entry]) => {
@@ -114,7 +95,7 @@ export default function ServicePreview({ ref, onAutoplayStep, className = "" }: 
    */
   const layer = (kind: keyof Layers) => (
     <div className="absolute inset-[3.5%]">
-      {services.map((service, index) =>
+      {serviceOffers.map((service, index) =>
         index === 0 || nearby ? (
           <div
             key={service.id}
@@ -161,7 +142,6 @@ export default function ServicePreview({ ref, onAutoplayStep, className = "" }: 
   return (
     <div
       ref={panelRef}
-      id="services-preview"
       className={`service-panel relative aspect-[960/616] overflow-hidden rounded-xl border border-line ${className}`}
     >
       <CompareStage
@@ -182,8 +162,8 @@ export default function ServicePreview({ ref, onAutoplayStep, className = "" }: 
 }
 
 /**
- * Mengatur layanan mana yang tampil, gerakan garis saat layanan berganti, dan putaran
- * otomatis. Pergantian terjadi lewat DOM (visibility), tanpa render ulang React.
+ * Mengatur layanan mana yang tampil dan gerakan garis saat layanan berganti. Pergantian
+ * terjadi lewat DOM (visibility), tanpa render ulang React.
  *
  * Layanan yang tidak aktif disembunyikan dengan visibility, bukan display atau clip-path:
  * Chrome tidak memuat gambar lazy yang tidak punya kotak atau terpotong penuh.
@@ -195,61 +175,34 @@ class Director {
   /** Token pergantian saat pengunjung terakhir menggeser garis. */
   private inputToken = -1;
   private live = false;
-  private primed = false;
   private reduceMotion = false;
-  private autoplay: "idle" | "running" | "done" = autoplayUsed ? "done" : "idle";
-  private timer: Animation | null = null;
 
   constructor(
     private readonly layers: Layers,
     private readonly stage: { readonly current: CompareStageHandle | null },
-    private readonly onAutoplayStep: (index: number) => void,
   ) {}
 
   select(index: number) {
-    autoplayUsed = true;
-    this.stopAutoplay();
-    if (index === this.requested && !this.primed) return;
+    // Layanan yang sama dibuka lagi: gambar dan garis dibiarkan seperti sebelumnya.
+    if (index === this.requested) return;
     void this.present(index, !this.reduceMotion);
   }
 
-  /** Pengunjung menggeser garis: putaran otomatis berhenti, garis tetap di tempatnya. */
+  /** Pengunjung menggeser garis: garis tetap di tempatnya sampai layanan berganti lagi. */
   userInput() {
-    autoplayUsed = true;
-    this.stopAutoplay();
-    this.primed = false;
     this.inputToken = this.token;
-  }
-
-  startAutoplay() {
-    if (this.autoplay !== "idle" || this.reduceMotion) return;
-    this.autoplay = "running";
-    autoplayUsed = true;
-    void this.autoplayStep(0);
   }
 
   setLive(live: boolean) {
     this.live = live;
-    if (live) {
-      this.stage.current?.resume();
-      if (this.timer?.playState === "paused") this.timer.play();
-    } else {
-      this.stage.current?.pause();
-      if (this.timer?.playState === "running") this.timer.pause();
-    }
+    if (live) this.stage.current?.resume();
+    else this.stage.current?.pause();
   }
 
   setReduceMotion(reduce: boolean) {
     this.reduceMotion = reduce;
-    if (reduce) {
-      this.stopAutoplay();
-      this.primed = false;
-      this.stage.current?.set(REST);
-    } else if (this.autoplay === "idle" && this.shown === 0) {
-      // Sebelum putaran otomatis dimulai, layanan pertama menunggu dalam keadaan sketsa.
-      this.stage.current?.set(START);
-      this.primed = true;
-    }
+    // Gerakan yang sedang berjalan langsung selesai, kecuali garis sudah digeser pengunjung.
+    if (reduce && this.inputToken !== this.token) this.stage.current?.set(REST);
   }
 
   /** Lapisan baru terpasang: pastikan yang tampil sesuai permintaan terakhir. */
@@ -258,37 +211,7 @@ class Director {
   }
 
   destroy() {
-    this.stopAutoplay();
     this.stage.current?.stop();
-  }
-
-  private stopAutoplay() {
-    this.autoplay = "done";
-    this.timer?.cancel();
-    this.timer = null;
-  }
-
-  private async autoplayStep(step: number) {
-    const index = AUTOPLAY_ORDER[step];
-    this.onAutoplayStep(index);
-    const shown = await this.present(index, true);
-    if (!shown || this.autoplay !== "running") return;
-
-    if (step === AUTOPLAY_ORDER.length - 1) {
-      this.autoplay = "done";
-      return;
-    }
-
-    // Pengatur waktu berupa animasi tanpa target, supaya ikut berhenti saat panel tidak terlihat.
-    const timer = new Animation(new KeyframeEffect(null, null, AUTOPLAY_STEP));
-    timer.onfinish = () => {
-      if (this.timer !== timer) return;
-      this.timer = null;
-      void this.autoplayStep(step + 1);
-    };
-    this.timer = timer;
-    timer.play();
-    if (!this.live) timer.pause();
   }
 
   /**
@@ -300,10 +223,10 @@ class Director {
     this.requested = index;
     const sketch = this.layers.sketch[index];
     const final = this.layers.final[index];
-    if (!sketch || !final) return false;
+    if (!sketch || !final) return;
 
     await decodeVisibleImages([sketch, final]);
-    if (token !== this.token) return false;
+    if (token !== this.token) return;
 
     for (const group of [this.layers.sketch, this.layers.final]) {
       group.forEach((element, i) => {
@@ -311,10 +234,9 @@ class Director {
       });
     }
     this.shown = index;
-    this.primed = false;
 
     // Garis yang baru digeser pengunjung tidak ditarik kembali.
-    if (this.inputToken === token) return true;
+    if (this.inputToken === token) return;
     const stage = this.stage.current;
     if (animate) {
       stage?.play({ from: START, to: REST, duration: MOVE, delay: SKETCH_HOLD });
@@ -322,7 +244,6 @@ class Director {
     } else {
       stage?.set(REST);
     }
-    return true;
   }
 }
 

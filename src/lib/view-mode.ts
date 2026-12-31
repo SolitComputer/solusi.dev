@@ -79,9 +79,6 @@ export const PANEL_TO_HASH = ["home", "services", "portfolio", "about", "contact
 
 export const PANEL_LABELS = ["Beranda", "Layanan", "Portofolio", "Tentang", "Kontak"] as const;
 
-/** Bagian harga punya alamat sendiri (/#harga), tetapi berada di dalam layar Beranda. */
-export const PRICING_HASH = "harga";
-
 /* ---------- Navigation helpers ---------- */
 
 function scrollBehavior(): ScrollBehavior {
@@ -124,8 +121,8 @@ export function restoreHomeScroll() {
 /**
  * Tombol hero menuju bagian di halaman ini, di kedua mode.
  * Mode Scroll: halaman menggulir ke bagian itu.
- * Mode Geser: bagian di dalam layar Beranda (harga) digulir di layar itu tanpa pindah layar;
- * bagian yang punya layar sendiri (portofolio) pindah ke layarnya, mulai dari paling atas.
+ * Mode Geser: bagian yang punya layar sendiri (Layanan, Portofolio) pindah ke layarnya, mulai dari
+ * paling atas; bagian di dalam layar lain digulir di layar itu tanpa pindah layar.
  * Posisi berhenti diatur CSS (scroll-margin), sehingga sama dengan saat alamatnya dibuka langsung.
  */
 export function goToHomeSection(hash: string) {

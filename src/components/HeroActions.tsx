@@ -10,7 +10,7 @@ import ButtonLink from "./ButtonLink";
  */
 const NARROW = "whitespace-nowrap max-[23rem]:px-4 max-[23rem]:text-[0.9375rem]";
 
-/** Dua tombol hero. Tanpa JavaScript keduanya tetap tautan biasa ke /#harga dan /#portfolio. */
+/** Dua tombol hero. Tanpa JavaScript keduanya tetap tautan biasa ke /#services dan /#portfolio. */
 export default function HeroActions() {
   // Fase capture: berjalan sebelum onClick milik Link, sehingga Next.js tidak ikut menavigasi.
   const handleClickCapture = (event: MouseEvent<HTMLDivElement>) => {
@@ -24,7 +24,7 @@ export default function HeroActions() {
 
   return (
     <div data-hero-actions onClickCapture={handleClickCapture} className="mt-6 flex gap-3 lg:mt-7">
-      <ButtonLink href="/#harga" className={NARROW}>
+      <ButtonLink href="/#services" className={NARROW}>
         Lihat Harga
       </ButtonLink>
       <ButtonLink href="/#portfolio" variant="secondary" className={NARROW}>

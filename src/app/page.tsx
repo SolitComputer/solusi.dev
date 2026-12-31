@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import HomeLayout from "@/components/HomeLayout";
 import Portfolio from "@/components/Portfolio";
-import Pricing from "@/components/Pricing";
 import Services from "@/components/Services";
 import ValueSection from "@/components/ValueSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
@@ -17,7 +16,6 @@ export default function HomePage() {
         <Fragment key="home">
           <Hero />
           <ValueSection />
-          <Pricing />
         </Fragment>,
         <Services key="services" />,
         <Portfolio key="portfolio" />,

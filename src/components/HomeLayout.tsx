@@ -9,7 +9,6 @@ import {
   PANEL_COUNT,
   PANEL_LABELS,
   HASH_TO_PANEL,
-  PRICING_HASH,
   navigateToPanel,
   restoreHomeScroll,
 } from "@/lib/view-mode";
@@ -97,15 +96,12 @@ function SliderView({ panels }: { panels: ReactNode[] }) {
       const container = containerRef.current;
       if (!container || window.location.pathname !== "/") return;
       const hash = window.location.hash.replace("#", "");
-      const isPricing = hash === PRICING_HASH;
-      // Tanpa hash (mis. kembali dari /#harga atau /#portfolio) berarti Beranda.
-      const panelIndex = isPricing ? 0 : HASH_TO_PANEL[hash || "home"];
+      // Tanpa hash (mis. kembali dari /#services atau /#portfolio) berarti Beranda.
+      const panelIndex = HASH_TO_PANEL[hash || "home"];
       if (panelIndex == null) return;
       container.scrollTo({ left: panelIndex * container.clientWidth, behavior: "instant" });
       setActivePanel(panelIndex);
-      if (isPricing) {
-        document.getElementById(PRICING_HASH)?.scrollIntoView({ behavior: "instant", block: "start" });
-      } else if (fromHistory && panelIndex === 0) {
+      if (fromHistory && panelIndex === 0) {
         restoreHomeScroll();
       }
     };

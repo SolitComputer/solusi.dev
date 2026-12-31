@@ -184,53 +184,42 @@
   }
 }
 
-/* Jendela desktop sempit dan pendek (lebar 1024–1099px, tinggi di bawah 720px, mis. 1024x700):
-   deskripsi layanan jadi tiga baris dan daftarnya ±5px lebih tinggi dari layar. Jarak antar-item
-   dirapatkan dari 0,625rem ke 0,5rem supaya Layanan tetap satu layar tanpa gulir. */
-@media (64rem <= width < 68.75rem) and (height < 45rem) {
-  .home-panels.slide #services > .shell > ul > li {
-    padding-block: 0.5rem;
+/* ---------- Layanan dan Harga (#services) ---------- */
+
+/* Latar kartu paket dan tombolnya: sama dengan latar bagian di tema gelap, putih di tema terang. */
+#services {
+  --service-card-bg: var(--color-surface);
+}
+
+html.light #services {
+  --service-card-bg: #ffffff;
+}
+
+/* Mulai 900px, judul sampai keterangan di bawah daftar muat satu layar di 1265x630, layanan mana
+   pun yang terbuka. Tinggi isi saat Landing Page atau Website Profil Usaha terbuka ±491px. */
+@media (width >= 56.25rem) {
+  /* Mode Scroll: bagian berhenti tepat di bawah navbar (4rem), bukan 5rem dari atas
+     (scroll-padding-top), sehingga judul 1,75rem di bawah navbar seperti di referensi. */
+  #services {
+    scroll-margin-top: calc(4rem - 5rem);
+  }
+
+  /* Mode Geser: layar terpotong bilah penanda 3rem, jadi jarak bawah dibuat kecil. */
+  .home-panels.slide #services {
+    padding-top: 1.75rem;
+    padding-bottom: 0.5rem;
   }
 }
 
-/* ---------- Harga (/#harga) ---------- */
-
-/* Latar kartu paket, latar biru tipis paket Rekomendasi, dan garis putus-putus kolom "File website". */
-#harga {
-  --plan-bg: var(--color-surface);
-  --plan-recommended-bg: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
-  --plan-dashed-border: var(--color-line-strong);
-}
-
-html.light #harga {
-  --plan-bg: #ffffff;
-  --plan-recommended-bg: color-mix(in srgb, var(--color-accent) 5%, #ffffff);
-  --plan-dashed-border: var(--color-line);
-}
-
-/* Yang harus berhenti tepat di bawah navbar adalah judul harga, bukan tepi atas section.
-   scroll-margin negatif melewati padding atas section (py-16 = 4rem, md:py-20 = 5rem), sehingga
-   judul berhenti 1,25rem (HP) atau 1,5rem (desktop) di bawah navbar. Ubah angka ini bila
-   padding atas section harga diubah. */
-#harga {
-  /* Mode Scroll: navbar 3,5rem, dokumen punya scroll-padding-top 4,5rem. */
-  scroll-margin-top: calc(3.5rem + 1.25rem - 4.5rem - 4rem);
-}
-
-.home-panels.slide #harga {
-  /* Mode Geser: layar mulai tepat di bawah navbar dan tidak punya scroll-padding. */
-  scroll-margin-top: calc(1.25rem - 4rem);
-}
-
-@media (width >= 48rem) {
-  #harga {
-    scroll-margin-top: calc(4rem + 1.5rem - 5rem - 5rem);
+/* Mode Geser di layar pendek (mis. 1265x630: tinggi layar geser 518px): jarak atas dan jarak ke
+   keterangan dirapatkan supaya isi tetap muat tanpa gulir. */
+@media (width >= 56.25rem) and (height < 41rem) {
+  .home-panels.slide #services {
+    padding-top: 1rem;
   }
 
-  /* Mode Geser desktop: layar terpotong bilah penanda 3rem, jadi judul berhenti 0,75rem di bawah
-     navbar supaya bagian harga sampai keterangan di bawah paket muat satu layar di 1265x630. */
-  .home-panels.slide #harga {
-    scroll-margin-top: calc(0.75rem - 5rem);
+  .home-panels.slide #services .service-notes {
+    margin-top: 1rem;
   }
 }
 
