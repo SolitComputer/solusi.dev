@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import ChatButton from "@/components/ChatButton";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
 import { SITE } from "@/lib/constants";
@@ -39,7 +40,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.add("light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f8fafc")}var v=localStorage.getItem("viewMode");if(v==="slide")document.documentElement.dataset.viewMode="slide"}catch(e){}})()`;
+// Hanya tema yang diingat. Mode Geser tidak: website selalu dibuka di Mode Scroll.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.add("light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f8fafc")}}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -60,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <Navbar />
           <main id="main">{children}</main>
+          <ChatButton />
         </MotionProvider>
       </body>
     </html>

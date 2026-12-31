@@ -11,7 +11,7 @@ export default function ContactCTA() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden py-16 md:py-24"
+      className="relative overflow-hidden py-16 md:py-20"
     >
       <div
         aria-hidden

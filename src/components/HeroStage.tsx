@@ -40,8 +40,9 @@ export default function HeroStage({ wireframe, finished }: HeroStageProps) {
         handleClassName="size-10 md:size-12"
         iconClassName="size-4 md:size-5"
       />
-      <p className="mt-4 text-sm text-muted lg:sr-only">
-        Geser garis untuk membandingkan sketsa dan tampilan jadi. Antarmuka konsep dengan data contoh.
+      {/* mt-6: garis menjulur 1,25rem di bawah gambar (-inset-y-5), jadi keterangan tidak tertimpa. */}
+      <p className="mt-6 text-sm text-muted">
+        Contoh tampilan. Geser garisnya untuk melihat dari sketsa sampai jadi.
       </p>
     </div>
   );

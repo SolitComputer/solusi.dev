@@ -7,7 +7,7 @@ const values = [
   },
   {
     title: "Teknologi Terkini",
-    description: "Dibangun dengan teknologi yang terawat dan terus diperbarui, supaya website Anda cepat dan mudah dikembangkan.",
+    description: "Memakai teknologi yang terus diperbarui, supaya website Anda cepat dan mudah dikembangkan.",
   },
   {
     title: "Solusi yang Bisa Diandalkan",
@@ -24,15 +24,17 @@ export default function ValueSection() {
             Teknologi yang Bekerja untuk Usaha Anda.
           </h2>
           <p className="lead lg:col-span-4 lg:col-start-9">
-            Kami menggabungkan desain yang matang, teknologi terkini, dan solusi praktis untuk membantu
-            usaha Anda berkembang.
+            Desain yang matang, teknologi terkini, dan solusi praktis untuk membantu usaha Anda berkembang.
           </p>
         </Reveal>
 
         <Reveal className="mt-8 md:mt-14">
           <ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {values.map((value) => (
-              <li key={value.title} className="py-7 first:pt-0 md:px-8 md:py-2 md:first:pt-2 md:first:pl-0 lg:px-10">
+              <li
+                key={value.title}
+                className="py-7 first:pt-0 last:pb-0 md:px-8 md:py-2 md:first:pt-2 md:first:pl-0 md:last:pb-2 lg:px-10"
+              >
                 <h3 className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] font-stretch-[110%] lg:text-2xl">
                   {value.title}
                 </h3>

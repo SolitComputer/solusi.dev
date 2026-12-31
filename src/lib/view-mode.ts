@@ -4,7 +4,9 @@ import { useSyncExternalStore } from "react";
 
 export type ViewMode = "scroll" | "slide";
 
-/* ---------- Persisted view mode ---------- */
+/* ---------- View mode ----------
+ * Tidak disimpan: setiap kali dibuka atau dimuat ulang, website mulai di Mode Scroll. Mode Geser
+ * tetap bisa dipilih, dan bertahan selama pindah halaman di dalam website. */
 
 function subscribeMode(cb: () => void) {
   window.addEventListener("viewmodechange", cb);
@@ -24,7 +26,6 @@ export function useViewMode(): ViewMode {
 }
 
 export function setViewMode(mode: ViewMode) {
-  localStorage.setItem("viewMode", mode);
   if (mode === "slide") {
     document.documentElement.dataset.viewMode = "slide";
   } else {

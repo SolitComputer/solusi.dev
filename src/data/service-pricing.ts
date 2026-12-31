@@ -114,6 +114,9 @@ export const serviceOffers: ServiceOffer[] = [
   },
 ];
 
+/** Baris kecil di bawah tombol di Beranda. Harganya ikut harga awal layanan pertama (Landing Page). */
+export const HERO_NOTE = `${serviceOffers[0].priceLabel}. Nyaman dibuka di HP.`;
+
 /** Keterangan di bawah daftar layanan. */
 export const priceNotes = [
   { label: "Tambah halaman:", text: "Hemat Rp100 ribu, Custom Rp200 ribu." },

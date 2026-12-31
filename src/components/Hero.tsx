@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { HERO_NOTE } from "@/data/service-pricing";
 import { SITE } from "@/lib/constants";
 import HeroActions from "./HeroActions";
 import HeroStage from "./HeroStage";
@@ -97,14 +98,17 @@ export default function Hero() {
         className="drafting-grid absolute inset-0 text-grid-line [mask-image:linear-gradient(to_bottom,transparent_10%,black_50%,transparent_95%)]"
       />
 
-      <div className="shell relative grid min-h-[calc(100dvh-3.5rem)] items-center gap-6 py-8 md:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.2fr] lg:gap-10">
+      {/* lg:py-11: di layar pendek (mis. 1265x630) isi lebih tinggi dari layar, jadi gambar tetap di
+          posisi semula walau ada keterangan di bawahnya. Di layar lebih tinggi isi tetap di tengah. */}
+      <div className="shell relative grid min-h-[calc(100dvh-3.5rem)] items-center gap-6 py-8 md:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:py-11">
         <div>
           <h1 className="display text-[2.0625rem] md:text-[clamp(2.25rem,3.5vw,3.25rem)]">{SITE.tagline}</h1>
           <p className="lead mt-4 max-w-[30rem] lg:mt-5">
-            Dari website yang menarik sampai sistem digital yang andal, kami membantu usaha Anda tampil
-            profesional dan bekerja lebih efisien.
+            Dari website sampai sistem digital, kami membantu usaha Anda tampil profesional dan bekerja
+            lebih efisien.
           </p>
           <HeroActions />
+          <p className="mt-4 text-sm text-muted">{HERO_NOTE}</p>
         </div>
 
         <HeroStage wireframe={<HeroWireframe />} finished={<HeroFinished />} />

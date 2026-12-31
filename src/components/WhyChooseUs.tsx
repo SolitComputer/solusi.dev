@@ -11,11 +11,11 @@ const reasons = [
   },
   {
     title: "Kode yang Rapi dan Modern",
-    description: "Kode yang terstruktur dan bisa dilanjutkan oleh developer lain kalau dibutuhkan.",
+    description: "Terstruktur dan bisa dilanjutkan developer lain kalau dibutuhkan.",
   },
   {
     title: "Nyaman Dibuka di Semua Perangkat",
-    description: "Dirancang terpisah untuk HP, tablet, dan desktop, lalu diuji di masing-masing.",
+    description: "Dirancang dan diuji terpisah untuk HP, tablet, dan desktop.",
   },
   {
     title: "Bisa Dikembangkan",
@@ -23,7 +23,7 @@ const reasons = [
   },
   {
     title: "Komunikasi yang Jelas",
-    description: "Lingkup pekerjaan disepakati di awal, perkembangan dilaporkan rutin, dan kami bicara dengan bahasa yang mudah dipahami.",
+    description: "Lingkup kerja disepakati di awal, perkembangan dilaporkan rutin, dan bahasanya mudah dipahami.",
   },
 ];
 
@@ -36,8 +36,8 @@ export default function WhyChooseUs() {
             Lebih dari Sekadar Membuat Website.
           </h2>
           <p className="lead mt-6 max-w-[40rem]">
-            Kami fokus membuat solusi digital yang berfungsi baik, mudah dipakai, dan mendukung tujuan
-            jangka panjang usaha Anda.
+            Solusi digital yang berfungsi baik, mudah dipakai, dan mendukung tujuan jangka panjang usaha
+            Anda.
           </p>
         </Reveal>
 

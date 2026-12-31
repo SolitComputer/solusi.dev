@@ -19,13 +19,12 @@ const steps = [
   {
     number: "03",
     title: "Pengembangan",
-    description: "Membangun dan mengimplementasikan solusi dengan teknologi terkini.",
+    description: "Membangun solusinya dengan teknologi terkini.",
   },
   {
     number: "04",
     title: "Peluncuran & Pendampingan",
-    description:
-      "Meluncurkan project dan memberikan pendampingan setelahnya sesuai lingkup yang disepakati.",
+    description: "Meluncurkan project, lalu mendampingi sesuai lingkup yang disepakati.",
   },
 ];
 
