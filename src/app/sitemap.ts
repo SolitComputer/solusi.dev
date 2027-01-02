@@ -4,6 +4,7 @@ import { services } from "@/data/service-pricing";
 import { SITE } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Project konsep noindex (work/[slug]/page.tsx), jadi tidak dimasukkan ke sitemap.
   const clientProjects = projects.filter((project) => !project.isConcept);
 
   return [

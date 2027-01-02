@@ -55,6 +55,8 @@ export type Service = {
   summary: string;
   /** Paragraf pembuka halaman rincian. */
   intro: string;
+  /** Judul dan deskripsi di hasil pencarian. Harga paket ditambahkan otomatis di belakang deskripsi. */
+  seo: { title: string; description: string };
   /** Nama dasar file di public/services: [image]-sketsa-gelap/-sketsa-terang/-jadi.webp */
   image: string;
   /** Teks alt untuk gambar hasil jadi. */
@@ -81,16 +83,18 @@ export type Service = {
   terms: TermKey[];
 };
 
-const REVISIONS: PackageValues = ["1 kali", "3 kali"];
+export const REVISIONS: PackageValues = ["1 kali", "3 kali"];
 const BUG_30_DAYS: PackageValues = ["30 hari", "30 hari"];
 const BUG_30_DAYS_3_MONTHS: PackageValues = ["30 hari", "3 bulan"];
 const YES: PackageValues = ["Ya", "Ya"];
 const NO_YES: PackageValues = ["Tidak", "Ya"];
 const TAGLINE_DESIGN: PackageValues = ["Pakai template", "Didesain dari nol"];
 
+export const EXTRA_REVISION_PRICE = "mulai Rp30 ribu per revisi";
+
 /** Biaya yang sama untuk semua layanan (ketentuan umum nomor 5 dan 6). */
 const GENERAL_EXTRAS: CompareRow[] = [
-  { label: "Revisi setelah jatah gratis habis", values: ["mulai Rp30 ribu per revisi", "mulai Rp30 ribu per revisi"] },
+  { label: "Revisi setelah jatah gratis habis", values: [EXTRA_REVISION_PRICE, EXTRA_REVISION_PRICE] },
   { label: "Fitur atau bagian baru", values: ["Dihitung terpisah", "Dihitung terpisah"] },
 ];
 
@@ -128,6 +132,10 @@ export const services: Service[] = [
     icon: PanelsTopLeft,
     summary: "Halaman promosi, profil usaha, atau portofolio.",
     intro: "Untuk halaman promosi, profil usaha, portofolio, dan bio-link.",
+    seo: {
+      title: "Jasa Pembuatan Landing Page & Company Profile",
+      description: "Jasa pembuatan landing page dan company profile di Depok untuk promosi, profil usaha, dan portofolio.",
+    },
     image: "landing-page",
     imageAlt: "Contoh tampilan landing page promosi di laptop dan HP",
     price: LANDING.price,
@@ -170,6 +178,10 @@ export const services: Service[] = [
     icon: Newspaper,
     summary: "Untuk yang rutin memuat kabar terbaru dan mengisinya sendiri.",
     intro: "Untuk portal berita, blog, dan website sekolah atau instansi yang rutin memuat kabar terbaru.",
+    seo: {
+      title: "Jasa Pembuatan Website Berita, Blog & Sekolah",
+      description: "Jasa pembuatan website sekolah, portal berita, dan blog di Depok. Isi kabar terbaru sendiri lewat dashboard.",
+    },
     image: "profil-perusahaan",
     imageAlt: "Contoh tampilan website profil di laptop dan HP",
     price: NEWS.price,
@@ -220,6 +232,10 @@ export const services: Service[] = [
     icon: ShoppingBag,
     summary: "Jualan lewat website sendiri, atau pemesanan jadwal.",
     intro: "Untuk jualan langsung lewat website sendiri, atau pemesanan jadwal salon, lapangan, dan penginapan.",
+    seo: {
+      title: "Jasa Pembuatan Toko Online & Website Booking",
+      description: "Jasa pembuatan toko online dan website booking di Depok, lengkap dengan katalog, keranjang, dan stok.",
+    },
     image: "toko-online",
     imageAlt: "Contoh tampilan toko online di laptop dan HP",
     price: SHOP.price,
@@ -274,6 +290,10 @@ export const services: Service[] = [
     summary: "Kasir, stok gudang, ujian sekolah, dan data karyawan.",
     intro:
       "Untuk kasir, stok gudang, ujian sekolah, dan data karyawan. Harga Custom dihitung per modul. Satu modul adalah satu urusan, misalnya kasir, stok, atau laporan.",
+    seo: {
+      title: "Jasa Pembuatan Sistem Informasi, Kasir & Stok",
+      description: "Jasa pembuatan sistem informasi di Depok untuk kasir, stok gudang, ujian sekolah, dan data karyawan.",
+    },
     image: "sistem-informasi",
     imageAlt: "Contoh tampilan dashboard sistem informasi di laptop dan HP",
     price: SYSTEM.price,
@@ -362,7 +382,7 @@ export const generalTerms = [
   },
   { title: "Mulai pengerjaan", text: "setelah pembayaran awal diterima dan bahan dari klien lengkap." },
   { title: "Persetujuan", text: "desain dan daftar fitur Custom disetujui tertulis sebelum koding dimulai." },
-  { title: "Revisi gratis", text: "berlaku untuk teks, foto, dan warna. Setelah jatah habis, mulai Rp30 ribu per revisi." },
+  { title: "Revisi gratis", text: `berlaku untuk teks, foto, dan warna. Setelah jatah habis, ${EXTRA_REVISION_PRICE}.` },
   { title: "Fitur atau bagian baru", text: "dihitung terpisah." },
   { title: "Garansi bug", text: "berlaku untuk error dari sistem, bukan perubahan isi atau penambahan fitur." },
   {
@@ -414,12 +434,12 @@ function whatsAppUrl(message: string): string {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Contoh pesan: "Halo solusi.dev, saya tertarik dengan paket Hemat untuk Toko Online dan Booking." */
+/** Contoh pesan: "Halo Soldev, saya tertarik dengan paket Hemat untuk Toko Online dan Booking." */
 export function getPackageWhatsAppUrl(service: Service, packageName: PackageName): string {
-  return whatsAppUrl(`Halo solusi.dev, saya tertarik dengan paket ${packageName} untuk ${service.name}.`);
+  return whatsAppUrl(`Halo Soldev, saya tertarik dengan paket ${packageName} untuk ${service.name}.`);
 }
 
-/** Contoh pesan: "Halo solusi.dev, saya tertarik dengan Undangan pernikahan digital pilihan Template." */
+/** Contoh pesan: "Halo Soldev, saya tertarik dengan Undangan pernikahan digital pilihan Template." */
 export function getWeddingWhatsAppUrl(optionName: string): string {
-  return whatsAppUrl(`Halo solusi.dev, saya tertarik dengan ${weddingInvitation.name} pilihan ${optionName}.`);
+  return whatsAppUrl(`Halo Soldev, saya tertarik dengan ${weddingInvitation.name} pilihan ${optionName}.`);
 }

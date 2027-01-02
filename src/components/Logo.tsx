@@ -19,7 +19,7 @@ export default function Logo() {
 
   return (
     <span className="text-lg leading-none font-bold tracking-[-0.02em] font-stretch-[118%] text-ink">
-      solusi<span className="font-normal">.dev</span>
+      Sol<span className="font-normal">dev</span>
     </span>
   );
 }

@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/constants";
 import Reveal from "./Reveal";
 
 const reasons = [
@@ -36,7 +37,8 @@ export default function WhyChooseUs() {
             Lebih dari Sekadar Membuat Website.
           </h2>
           <p className="lead mt-6 max-w-[40rem]">
-            Solusi digital yang berfungsi baik, mudah dipakai, dan mendukung tujuan jangka panjang usaha
+            {SITE.name}, singkatan dari Solution Developer, membantu usaha, sekolah, dan organisasi membangun
+            website dan sistem digital. Solusi digital yang berfungsi baik, mudah dipakai, dan mendukung tujuan jangka panjang usaha
             Anda.
           </p>
         </Reveal>

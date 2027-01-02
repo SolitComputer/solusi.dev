@@ -95,7 +95,7 @@ export default async function Footer() {
 
         <div className="mt-14 border-t border-line pt-6 pb-[env(safe-area-inset-bottom,0px)]">
           <p className="text-[0.8125rem] text-muted">
-            © {year} {SITE.name}
+            © {year} {SITE.name} (Solution Developer)
           </p>
         </div>
       </div>

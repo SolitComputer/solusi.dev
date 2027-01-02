@@ -19,13 +19,23 @@ export const LOGO: LogoConfig = {
 };
 
 export const SITE = {
-  name: "solusi.dev",
-  title: "solusi.dev | Jasa Pembuatan Website & Sistem Digital",
+  name: "Soldev",
+  /** Nama lain brand, dipakai di data terstruktur untuk Google (structured-data.ts). */
+  alternateNames: ["Solution Developer", "solusi.dev"],
+  title: "Soldev | Jasa Pembuatan Website Depok & Sistem Digital",
   tagline: "Wujudkan Ide Anda Jadi Website dan Sistem Digital yang Profesional.",
   description:
-    "solusi.dev membantu pelaku usaha, sekolah, dan organisasi membuat website, sistem informasi, dan aplikasi web yang sesuai kebutuhan.",
+    "Soldev, jasa pembuatan website di Depok untuk usaha, sekolah, dan organisasi. Landing page, toko online, hingga sistem informasi, dengan harga yang jelas.",
   // Isi NEXT_PUBLIC_SITE_URL di .env.local atau di server dengan domain asli.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, ""),
+} as const;
+
+/** Bagian-bagian alamat, dipakai di data terstruktur. Teks lengkapnya ada di CONTACT.address. */
+export const ADDRESS = {
+  street: "Kav. Adikarya No. 77, Rangkapan Jaya, Kec. Pancoran Mas",
+  city: "Kota Depok",
+  province: "Jawa Barat",
+  postalCode: "16435",
 } as const;
 
 export const CONTACT = {
@@ -34,7 +44,7 @@ export const CONTACT = {
   // Teks nomor yang tampil di halaman.
   whatsappDisplay: "+62 852-8667-4331",
   email: "programmer.solit03@gmail.com",
-  address: "Kav. Adikarya No. 77, Rangkapan Jaya, Kec. Pancoran Mas, Kota Depok, Jawa Barat 16435",
+  address: `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.province} ${ADDRESS.postalCode}`,
 } as const;
 
 // Akun resmi. Tambahkan baris baru di sini bila ada akun lain.
@@ -50,7 +60,7 @@ export const NAV_LINKS = [
   { label: "Kontak", href: "/#contact" },
 ] as const;
 
-const INQUIRY_MESSAGE = "Halo solusi.dev, saya ingin konsultasi tentang pembuatan website/sistem.";
+const INQUIRY_MESSAGE = "Halo Soldev, saya ingin konsultasi tentang pembuatan website/sistem.";
 
 export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(INQUIRY_MESSAGE)}`;
 

@@ -37,7 +37,8 @@ Butuh Node.js 20.9 atau lebih baru.
 1. Simpan gambar baru di `public/projects/` dengan **nama file baru**. Next.js menyimpan cache gambar
    berdasarkan nama file, jadi menimpa file lama bisa membuat gambar lama tetap muncul.
 2. Ubah datanya di `src/data/projects.ts`, termasuk `width` dan `height` gambar.
-3. Set `isConcept: false`. Label konsep hilang dan halaman detailnya mulai diindeks Google.
+3. Set `isConcept: false`. Label konsep hilang, lalu halaman detailnya masuk sitemap dan boleh diindeks
+   Google. Selama masih `true`, halamannya tetap bisa dibuka tapi `noindex, follow` dan tidak ada di sitemap.
 
 Ukuran gambar yang pas: 2000 x 1125 (rasio 16:9).
 

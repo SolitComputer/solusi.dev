@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ButtonLink from "@/components/ButtonLink";
 import Footer from "@/components/Footer";
 import { getProject, projects } from "@/data/projects";
+import { SITE } from "@/lib/constants";
 
 export const instant = false;
 
@@ -17,14 +18,23 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const project = getProject(slug);
   if (!project) return {};
 
+  const kind = project.isConcept ? `Konsep ${project.category}` : project.category;
+  const title = `${project.name}, ${kind}`;
+  const features = project.features.slice(0, 2).join(" dan ").toLowerCase();
+  const description = `${project.summary} ${kind} dari ${SITE.name} dengan fitur ${features}.`;
+  const url = `/work/${project.slug}`;
+
   return {
-    title: `${project.name}, ${project.category}`,
-    description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
+    title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: project.name,
-      description: project.summary,
-      url: `/work/${project.slug}`,
+      type: "website",
+      siteName: SITE.name,
+      locale: "id_ID",
+      title,
+      description,
+      url,
       images: [
         {
           url: project.image.src,
@@ -34,6 +44,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
         },
       ],
     },
+    // Project konsep tidak diindeks Google dan tidak masuk sitemap (sitemap.ts).
     robots: project.isConcept ? { index: false, follow: true } : undefined,
   };
 }

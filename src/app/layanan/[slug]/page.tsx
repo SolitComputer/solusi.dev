@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import CompareTable, { TABLE_BUTTON, TABLE_BUTTON_VARIANT } from "@/components/CompareTable";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import {
   generalTerms,
   getPackageWhatsAppUrl,
@@ -17,6 +18,7 @@ import {
   weddingInvitation,
 } from "@/data/service-pricing";
 import { SITE } from "@/lib/constants";
+import { serviceBreadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export const instant = false;
 
@@ -29,8 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/layanan/[slug]">)
   const service = getService(slug);
   if (!service) return {};
 
-  const title = `Harga ${service.name}`;
-  const description = `${service.intro} Paket Hemat ${service.price[0]}, Custom mulai ${service.price[1]}.`;
+  const title = service.seo.title;
+  const description = `${service.seo.description} Paket Hemat ${service.price[0]}, Custom mulai ${service.price[1]}.`;
   const url = `/layanan/${service.slug}`;
 
   return {
@@ -49,7 +51,7 @@ const OG_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "solusi.dev, sketsa berubah menjadi aplikasi web yang sudah jadi",
+  alt: "Soldev, sketsa berubah menjadi aplikasi web yang sudah jadi",
 };
 
 /** Kotak tabel: sama dengan kotak perbandingan di halaman utama. */
@@ -101,6 +103,7 @@ export default async function ServicePage({ params }: PageProps<"/layanan/[slug]
 
   return (
     <>
+      <JsonLd data={[serviceJsonLd(service), serviceBreadcrumbJsonLd(service)]} />
       <article className="shell pt-24 pb-16 md:pt-28 md:pb-24">
         <ButtonLink href="/#services" variant="secondary" size="compact">
           <ArrowLeft aria-hidden className="size-4" />
