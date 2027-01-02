@@ -104,7 +104,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur-lg">
-      <div className="shell flex h-14 items-center justify-between md:h-16 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <div className="shell flex h-(--navbar-height) items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/#home"
           aria-label={`${SITE.name}, beranda`}
@@ -169,7 +169,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-3.5rem)] overflow-y-auto bg-canvas md:h-[calc(100dvh-4rem)] lg:hidden"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-var(--navbar-height))] overflow-y-auto bg-canvas lg:hidden"
           >
             <div className="shell flex min-h-full flex-col justify-between pb-[env(safe-area-inset-bottom,0px)]">
               <ul className="pt-2">

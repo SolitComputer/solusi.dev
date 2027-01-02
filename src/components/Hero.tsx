@@ -98,10 +98,11 @@ export default function Hero() {
         className="drafting-grid absolute inset-0 text-grid-line [mask-image:linear-gradient(to_bottom,transparent_10%,black_50%,transparent_95%)]"
       />
 
-      {/* lg:py-11: di layar pendek (mis. 1265x630) isi lebih tinggi dari layar, jadi gambar tetap di
-          posisi semula walau ada keterangan di bawahnya. Di layar lebih tinggi isi tetap di tengah.
-          Di bawah 1024px, Mode Scroll: jarak atas ditambah setinggi navbar supaya judul tidak tertutup. */}
-      <div className="shell relative grid min-h-[calc(100dvh-3.5rem)] items-center gap-6 py-8 max-md:in-[.home-panels:not(.slide)]:pt-20 md:max-lg:in-[.home-panels:not(.slide)]:pt-24 md:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:py-11">
+      {/* Mode Scroll: navbar melayang di atas hero, jadi jarak atas = tinggi navbar + ruang kosong. Di
+          layar pendek hero memanjang ke bawah dan isinya tidak naik ke belakang navbar. Mode Geser
+          tidak perlu, karena layarnya sudah mulai di bawah navbar. lg: garis geser menjulur 1,25rem
+          di atas gambar, jadi ruangnya lebih besar. */}
+      <div className="shell relative grid min-h-[calc(100dvh-var(--navbar-height))] items-center gap-6 py-8 in-[.home-panels:not(.slide)]:pt-[calc(var(--navbar-height)+1.5rem)] md:in-[.home-panels:not(.slide)]:pt-[calc(var(--navbar-height)+2rem)] lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:py-11 lg:in-[.home-panels:not(.slide)]:pt-[calc(var(--navbar-height)+2.75rem)]">
         <div>
           <p className="mb-3 text-sm font-semibold text-accent-soft">Jasa Pembuatan Website di Depok</p>
           <h1 className="display text-[2.0625rem] md:text-[clamp(2.25rem,3.5vw,3.25rem)]">{SITE.tagline}</h1>

@@ -26,12 +26,14 @@
   html {
     background: var(--color-canvas);
     color-scheme: dark;
-    scroll-padding-top: 4.5rem;
+    /* Tinggi navbar. Dipakai navbar, jarak atas hero, Mode Geser, dan posisi berhenti tautan menu. */
+    --navbar-height: 3.5rem;
+    scroll-padding-top: calc(var(--navbar-height) + 1rem);
   }
 
   @media (width >= 48rem) {
     html {
-      scroll-padding-top: 5rem;
+      --navbar-height: 4rem;
     }
   }
 
@@ -144,8 +146,8 @@
 
 .home-panels.slide {
   display: flex;
-  height: calc(100dvh - 3.5rem - 3.75rem);
-  margin-top: 3.5rem;
+  height: calc(100dvh - var(--navbar-height) - 3.75rem);
+  margin-top: var(--navbar-height);
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -155,8 +157,7 @@
    supaya penanda tidak menutupi tombol atau teks di layar mana pun. */
 @media (width >= 48rem) {
   .home-panels.slide {
-    height: calc(100dvh - 4rem - 3rem);
-    margin-top: 4rem;
+    height: calc(100dvh - var(--navbar-height) - 3rem);
   }
 }
 
@@ -215,10 +216,10 @@ html.light {
 /* Mulai 1024px, judul sampai keterangan di bawah kotak muat satu layar di 1265x630, layanan mana pun
    yang dipilih. Isi keempat layanan ditumpuk di kotak yang sama, jadi tingginya tidak berubah. */
 @media (width >= 64rem) {
-  /* Mode Scroll: bagian berhenti tepat di bawah navbar (4rem), bukan 5rem dari atas
-     (scroll-padding-top), sehingga judul 1,5rem di bawah navbar. */
+  /* Mode Scroll: bagian berhenti tepat di bawah navbar, tanpa tambahan 1rem dari
+     scroll-padding-top, sehingga judul 1,5rem di bawah navbar. */
   #services {
-    scroll-margin-top: calc(4rem - 5rem);
+    scroll-margin-top: -1rem;
   }
 
   /* Mode Geser: layar terpotong bilah penanda 3rem, jadi jarak bawah dibuat kecil. */
